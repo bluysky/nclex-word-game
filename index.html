@@ -358,7 +358,7 @@ footer.note{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px sol
   <section id="view-practice" class="view">
     <div class="pills no-print" id="pqPills"></div>
     <div class="quiz-head">
-      <span class="score-chip" id="pqProgress">문제 1 / 84</span>
+      <span class="score-chip" id="pqProgress">문제 1 / 93</span>
       <span class="score-chip" id="pqScore">맞힌 문제 0개</span>
     </div>
     <div class="qcard">
@@ -395,7 +395,7 @@ footer.note{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px sol
   <section id="view-plan" class="view">
     <div class="plan-intro">
       <h2>12주 완성 계획</h2>
-      <p>기준은 <b>하루 1.5~2시간, 주 6일 공부 + 1일 복습/휴식</b>. 하루 패턴은 <b>새 용어 카드 → 단어 퀴즈 → 문제 풀이 → 틀린 문제 다시 보기</b> 순서로 돌립니다. 게임 전체 분량은 용어 112개(어원 32개 포함), 문제 84개(전 문항 보기별 해설 + 핵심 한 줄, NGN 케이스·어원 조립 포함)입니다.</p>
+      <p>기준은 <b>하루 1.5~2시간, 주 6일 공부 + 1일 복습/휴식</b>. 하루 패턴은 <b>새 용어 카드 → 단어 퀴즈 → 문제 풀이 → 틀린 문제 다시 보기</b> 순서로 돌립니다. 게임 전체 분량은 용어 112개(어원 32개 포함), 문제 93개(전 문항 보기별 해설 + 핵심 한 줄, NGN 케이스·어원 조립 포함)입니다.</p>
       <div class="plan-progress"><span id="planProgressText">완료 0 / 12주</span><div class="progress-bar plan-bar"><i id="planBar" style="width:0%"></i></div></div>
     </div>
     <div id="planBody"></div>
@@ -446,7 +446,7 @@ footer.note{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px sol
   <div class="help-panel" role="dialog" aria-modal="true" aria-label="도움말">
     <button class="help-close" onclick="toggleHelp(false)" aria-label="도움말 닫기">✕</button>
     <h2>도움말 · 사용법</h2>
-    <p>조지아주 간호사 면허 시험(NCLEX-RN) 준비용 학습 게임입니다. 용어 <b>112개</b>(어원 32개 포함), 실제 시험 형식의 연습문제 <b>84문항</b>(NGN 케이스 스터디·SATA·약물 계산·어원 조립 포함), 12주 학습 계획으로 구성되어 있습니다.</p>
+    <p>조지아주 간호사 면허 시험(NCLEX-RN) 준비용 학습 게임입니다. 용어 <b>112개</b>(어원 32개 포함), 실제 시험 형식의 연습문제 <b>93문항</b>(NGN 케이스 스터디·SATA·약물 계산·어원 조립 포함), 12주 학습 계획으로 구성되어 있습니다.</p>
     <h3>하단 메뉴</h3>
     <ul>
       <li><b>🃏 카드</b> — 카드를 눌러 뒤집고, 좌우로 밀어(스와이프) 다음·이전 카드로 넘깁니다. 키보드 ← →도 됩니다.</li>
@@ -461,7 +461,10 @@ footer.note{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px sol
     <p>카드에서 <b>😖 아직 몰라요</b>를 누르거나 퀴즈·문제에서 틀리면 복습 목록에 자동으로 쌓입니다. 복습에서 <b>맞히면 목록에서 빠지고</b>, 틀리면 남아서 다시 나옵니다. 짧게 자주 되풀이하는 간격 반복(spaced repetition) 방식이라, 한 번에 몰아서 외우는 것보다 훨씬 오래 기억됩니다.</p>
     <h3>프린트 · PDF 저장</h3>
     <p>단어장 화면의 <b>🖨️ 프린트</b> 버튼으로 전체 요약(카테고리별 단어 목록 + 핵심 숫자·시험 포인트)을 인쇄할 수 있습니다. 폰에서는 인쇄 화면에서 <b>PDF로 저장</b>을 선택하면 파일로 보관할 수 있어요.</p>
-    <p class="help-note">학습용으로 만든 오리지널 연습 자료입니다. 실제 NCLEX 출제 문항이 아니며, 시험 접수·일정은 조지아 간호위원회(Georgia Board of Nursing)와 Pearson VUE 안내를 확인하세요.</p>
+    <h3>이 게임에 대해</h3>
+    <p>한국어 해설로 배우는 NCLEX 연습 문제와 의학 용어 카드 모음입니다.</p>
+    <p>교육용 연습 문제이며 실제 NCLEX 시험 문제가 아닙니다. 내용은 표준 간호학 기준을 따릅니다.</p>
+<p class="help-note">학습용으로 만든 오리지널 연습 자료입니다. 실제 NCLEX 출제 문항이 아니며, 시험 접수·일정은 조지아 간호위원회(Georgia Board of Nursing)와 Pearson VUE 안내를 확인하세요.</p>
   </div>
 </div>
 
@@ -619,7 +622,7 @@ var KEYNUMS = {
  roots:[['100/분 초과','tachy- 빈맥 기준'],['60/분 미만','brady- 서맥 기준'],['400mL/일 미만','oliguria 핍뇨 기준']]
 };
 
-/* ================= DATA: 84 questions ================= */
+/* ================= DATA: 93 questions ================= */
 var QUESTIONS = [
  {c:'pharm',q:'A client taking lisinopril reports a persistent, dry, nonproductive cough. What is the nurse\u2019s best understanding of this finding?',o:['It indicates the dose is too low','It is a common side effect of ACE inhibitors and should be reported to the provider','It means the client is developing pneumonia','The client should stop the medication immediately and skip future doses'],a:[1],
   x:['용량이 부족하면 기침이 아니라 혈압 조절이 안 되는 문제로 나타난다. 마른기침은 용량과 무관하게 ACE 억제제 자체의 부작용이다.','ACE 억제제는 브라디키닌 분해를 막아 마른기침을 흔히 일으킨다. 의료진에게 보고하면 ARB(-sartan 계열)로 교체하는 경우가 많다.','폐렴이라면 발열·가래·호흡기 증상이 동반된다. 열 없이 지속되는 마른기침만으로는 폐렴으로 보지 않는다.','부작용이 있어도 환자가 임의로 혈압약을 끊으면 혈압이 급격히 오를 수 있다. 중단 여부는 의료진이 결정한다.'],
@@ -883,17 +886,47 @@ var QUESTIONS = [
  // ===== 4차 추가 1문항 (수술 전 평가 — 금기 소견 찾기 유형) =====
  {c:'fund',q:'During a preoperative assessment for an elective hip replacement, which finding requires the nurse to notify the provider before surgery?',o:['Blood pressure of 148/86 mmHg','Temperature of 100.9°F (38.3°C) with a productive cough','Hemoglobin A1C level of 6.4%','History of an appendectomy 10 years ago'],a:[1],
   x:['혈압 148/86은 약간 높은 수준이지만 그 자체로 선택 수술을 미루는 금기 수준은 아니다. 수술 당일 혈압은 계속 모니터링한다.','발열에 가래 기침까지 동반되면 활동성 호흡기 감염의 신호다. 감염 상태에서의 마취와 수술은 수술 후 폐렴·상처 감염 위험을 크게 높이므로, 선택 수술은 연기하는 것이 원칙이며 반드시 먼저 보고해야 한다.','A1C 6.4%는 당 조절이 양호한 범위(목표 7% 미만)다. 수술을 미룰 이유가 되지 않는다.','10년 전 충수절제술은 오래된 수술력으로 현재 수술의 금기와 관련이 없다. 마취 기록 확인 차원의 정보일 뿐이다.'],
-  k:'선택 수술 전 발열 · 감염 소견 = 보고하고 연기. 감염 상태에서 수술하면 합병증 위험이 커진다.'}
+  k:'선택 수술 전 발열 · 감염 소견 = 보고하고 연기. 감염 상태에서 수술하면 합병증 위험이 커진다.'},
+ // ===== 5차 추가 9문항 (품질 계획 1차: NGN 패혈증 케이스 4 · SATA 3 · 단답 2 — 해설에 근거 수치 명시) =====
+ {c:'ngn',cs:'sepsis',q:'Which findings require immediate follow-up? (SATA — select all that apply)',o:['Lactate 3.2 mmol/L','Blood pressure 96/58 mmHg','Urine output 20 mL in 1 hour','Blood glucose 118 mg/dL','Pain rated 3 out of 10','WBC 17,800/mm³'],a:[0,1,2,5],sata:true,
+  x:['젖산(lactate) 정상은 2.0 mmol/L 미만이다. 3.2 mmol/L는 조직 관류가 떨어져 세포가 산소 부족 상태라는 뜻으로, 패혈증 진행의 핵심 신호라 즉시 추적이 필요하다.','혈압 96/58 mmHg는 장기 관류가 부족할 수 있는 낮은 수준이다. 패혈증에서는 혈관 확장과 모세혈관 누출로 혈압이 떨어지므로 즉각 추적 대상이다.','소변량 정상 기준은 시간당 30 mL 이상(0.5 mL/kg/hr 이상)이다. 1시간에 20 mL는 신장 관류 부족을 뜻해 급성 신손상의 초기 신호로 본다.','혈당 118 mg/dL는 경미한 상승으로, 감염·스트레스 반응에서 흔히 볼 수 있는 범위다. 즉각 추적이 필요한 응급 단서는 아니다.','통증 3/10은 경미한 통증으로 예상 범위 안에 있다. 생명을 위협하는 단서들과 비교하면 즉각 추적 우선순위가 아니다.','WBC 정상은 4,500–11,000/mm³다. 17,800/mm³는 감염이 악화되고 있음을 보여주는 단서로 즉시 추적이 필요하다.'],
+  k:'패혈증 단서 = 젖산↑ · 혈압↓ · 소변량↓ · WBC↑. 수치가 정상 범위를 벗어난 방향으로 읽는다.'},
+ {c:'ngn',cs:'sepsis',q:'The nurse anticipates the sepsis protocol. Which action is taken before administering IV antibiotics?',o:['Draw blood cultures','Administer acetaminophen for fever','Repeat the blood pressure in 1 hour','Encourage oral fluids'],a:[0],
+  x:['혈액배양은 항생제를 먼저 투여하면 균이 검출되지 않아 반드시 항생제 투여 전에 채취해야 한다. 패혈증 번들(bundle)의 첫 단계다.','해열제는 열을 낮출 뿐 감염 치료가 아니며 우선순위가 아니다. 배양과 항생제가 먼저다.','1시간 뒤에 혈압을 다시 재며 기다리면 배양·항생제·수액 시작이 늦어져 예후가 나빠진다. 패혈증은 시간 싸움이다.','경구 수분으로는 떨어진 혈압과 관류를 회복할 수 없다. 정맥 수액 볼러스가 필요하다.'],
+  k:'패혈증 번들 = 배양 먼저, 그다음 항생제 · 수액. 항생제 전에 배양을 뽑는 순서가 핵심.'},
+ {c:'ngn',cs:'sepsis',q:'The provider prescribes an IV crystalloid bolus of 30 mL/kg. The client weighs 70 kg. How many mL does the nurse administer?',o:['1,400 mL','2,100 mL','2,800 mL','3,500 mL'],a:[1],
+  x:['1,400 mL는 20 mL/kg로 계산한 값이다. 처방은 30 mL/kg다.','30 mL/kg × 70 kg = 2,100 mL가 정답이다. 패혈증 초기 수액 소생의 표준 기준이 30 mL/kg다.','2,800 mL는 40 mL/kg로 계산한 값으로 처방을 초과한다.','3,500 mL는 50 mL/kg로 계산한 값으로 과량이다.'],
+  k:'패혈증 수액 볼러스 = 30 mL/kg. 30 × 체중(kg) = 볼러스량(mL).'},
+ {c:'ngn',cs:'sepsis',q:'After IV fluids and antibiotics, which finding indicates the client is improving?',o:['Lactate level of 1.6 mmol/L','Heart rate of 124/min','Urine output of 15 mL/hr','Respiratory rate of 28/min'],a:[0],
+  x:['젖산이 3.2 mmol/L에서 1.6 mmol/L(정상 2.0 미만)로 떨어진 것은 조직 관류가 회복되고 있다는 가장 직접적인 호전 신호다.','심박수 124/min은 여전히 빈맥으로, 치료 전 118/min보다 오히려 오른 수치다. 호전 신호가 아니다.','소변량 15 mL/hr는 기준(시간당 30 mL 이상)에 못 미치고 치료 전 20 mL보다 더 줄었다. 악화 쪽 소견이다.','호흡수 28/min은 여전히 빠른 호흡으로 호전으로 보지 않는다.'],
+  k:'패혈증 호전 지표 = 젖산 정상화(2.0 미만). 젖산이 떨어지면 관류가 회복된 것이다.'},
+ {c:'fund',q:'Which interventions help prevent pressure injuries in an immobile client? (SATA — select all that apply)',o:['Reposition the client at least every 2 hours','Use a pressure-redistribution support surface','Massage reddened areas over bony prominences','Keep the skin clean and moisturized','Restrict the client’s protein intake'],a:[0,1,3],sata:true,
+  x:['체위 변경은 최소 2시간마다 하는 것이 욕창 예방의 기본이다. 한 자세로 오래 누우면 뼈 돌출부에 압력이 지속돼 조직이 손상된다.','압력 분산(pressure-redistribution) 매트리스 같은 지지면은 체중을 넓게 분산시켜 특정 부위의 압력을 낮춘다.','붉어진 뼈 돌출부를 마사지하면 이미 손상된 조직이 더 망가질 수 있어 금지다. 발적이 보이면 압력을 제거하는 것이 조치다.','피부를 청결하게 유지하고 보습하면 피부 장벽이 유지돼 마찰·습기로 인한 손상을 줄일 수 있다.','단백질은 피부와 상처 회복에 필요한 영양소라 제한하면 오히려 욕창 발생과 악화 위험이 커진다. 충분히 섭취해야 한다.'],
+  k:'욕창 예방 = 2시간 체위 변경 + 압력 분산 + 피부 청결·보습. 붉은 부위 마사지는 금지.'},
+ {c:'peds',q:'A client with depression says, “Everyone would be better off without me.” Which actions does the nurse take? (SATA — select all that apply)',o:['Ask the client directly about suicidal thoughts and any plan','Maintain close observation of the client','Remove potentially harmful objects from the environment','Promise to keep the conversation secret','Leave the client alone to rest quietly'],a:[0,1,2],sata:true,
+  x:['자살 생각을 직접 물어야 계획의 유무와 구체성을 평가할 수 있다. 직접 묻는다고 자살 위험이 커지지는 않는다는 것이 표준 원칙이다.','자살 위험이 있는 환자는 가까운 관찰(close observation)을 유지해 충동적 행동을 막아야 한다.','벨트·끈·날카로운 물건 같은 위험 물품을 환경에서 제거하는 것은 기본 안전 조치다.','비밀을 약속하면 위험 신호를 치료팀에 보고할 수 없게 된다. 안전과 관련된 내용은 비밀로 할 수 없다고 미리 알리는 것이 원칙이다.','위험한 발언을 한 환자를 혼자 두면 사고 위험이 커진다. 관찰을 유지해야 한다.'],
+  k:'자살 위험 대응 = 직접 묻기 + 관찰 유지 + 환경 안전. 비밀 약속과 혼자 두기는 금지.'},
+ {c:'safety',q:'A client is diagnosed with pulmonary tuberculosis. Which precautions does the nurse implement? (SATA — select all that apply)',o:['Airborne precautions','Fit-tested N95 respirator for staff','Negative-pressure isolation room','Droplet precautions instead of airborne','Surgical mask for staff entering the room'],a:[0,1,2],sata:true,
+  x:['결핵은 공기매개(airborne) 전파라 공기격리가 기준이다. 홍역·수두와 함께 MTV로 묶어 외운다.','직원은 얼굴에 밀착되는 fit-tested N95 호흡보호구를 착용해야 작은 비말핵을 막을 수 있다.','음압 격리실은 오염된 공기가 복도로 새어 나가는 것을 막는다. 문은 닫아 두는 것이 원칙이다.','비말격리(droplet)는 인플루엔자처럼 큰 물방울용으로, 공기 중에 떠다니는 결핵균을 막기에는 부족하다.','일반 수술용 마스크는 직원 보호용이 아니다. 수술용 마스크는 환자가 병실 밖으로 이동할 때 환자에게 씌우는 용도다.'],
+  k:'결핵 = 공기격리 + N95 + 음압실. 비말격리와 수술용 마스크로는 부족하다.'},
+ {c:'priority',q:'On postoperative day 2, a client reports calf pain. The nurse notes unilateral leg swelling and warmth. Which action is the priority?',o:['Encourage the client to ambulate','Notify the provider','Apply a warm compress and reassess in 4 hours','Massage the affected calf'],a:[1],
+  x:['보행은 DVT 예방법이지만, 이미 DVT가 의심되는 상황에서는 평가를 받기 전에 움직임을 제한하고 먼저 보고해야 한다.','수술 후 2일째 한쪽 종아리 통증 + 부종 + 열감은 심부정맥혈전증(DVT)의 전형적 소견이다. 폐색전증으로 이어질 수 있어 즉시 의료진에게 보고하고 평가받는 것이 우선이다.','온찜질을 하고 4시간 뒤에 다시 보는 것은 평가와 치료를 늦춘다. DVT 의심은 미루는 문제가 아니다.','마사지는 붙어 있는 혈전을 떨어뜨려 폐색전증을 유발할 수 있어 절대 금지다.'],
+  k:'DVT 의심(한쪽 종아리 통증·부종·열감) = 마사지·보행 금지, 보고 먼저.'},
+ {c:'fund',q:'A client with dysphagia is having a meal. Which action promotes safe swallowing?',o:['Offer thin liquids with the meal','Position the client upright at 90 degrees','Encourage the client to finish eating quickly','Place food on the weak side of the mouth'],a:[1],
+  x:['묽은 액체(thin liquids)는 목으로 너무 빨리 넘어가 흡인 위험이 가장 크다. 연하곤란 환자는 액체를 걸쭉하게(thickened) 조절한다.','식사 시 90도로 똑바로 앉히면 중력의 도움으로 음식이 식도로 내려가고 흡인 위험이 줄어든다. 연하곤란 식사의 기본 자세다.','빨리 먹으면 삼킴 조절이 더 어려워져 흡인 위험이 커진다. 천천히, 한 입씩 확인하며 먹어야 한다.','음식은 마비된 쪽이 아니라 감각과 운동이 남아 있는 건강한 쪽(strong side)에 놓아야 씹고 넘기기 쉽다.'],
+  k:'연하곤란 식사 = 90도 앉기 + 건강한 쪽에 음식 + 천천히. 묽은 액체가 가장 위험하다.'}
 ];
 var CASES = {
- hf:'A 72-year-old client with a history of heart failure comes to the clinic reporting 3 days of worsening shortness of breath. The client sleeps on three pillows, has 2+ pitting edema in both legs, and gained 3 kg in 3 days. Vital signs: BP 148/88, HR 104, RR 26, SpO2 91% on room air. Crackles are heard in both lung bases. The BNP level is elevated.'
+ hf:'A 72-year-old client with a history of heart failure comes to the clinic reporting 3 days of worsening shortness of breath. The client sleeps on three pillows, has 2+ pitting edema in both legs, and gained 3 kg in 3 days. Vital signs: BP 148/88, HR 104, RR 26, SpO2 91% on room air. Crackles are heard in both lung bases. The BNP level is elevated.',
+ sepsis:'A 68-year-old client is admitted with pneumonia. On day 2, the nurse reviews the chart: Temperature 102.4°F (39.1°C), HR 118/min, RR 26/min, BP 96/58 mmHg, SpO2 91% on room air. Labs: WBC 17,800/mm³, lactate 3.2 mmol/L. The client is restless, and urine output was 20 mL over the last hour.'
 };
+function caseTitle(cs){return cs==='sepsis'?'NGN 케이스 스터디 · 패혈증 환자':'NGN 케이스 스터디 · 심부전 환자';}
 
 /* ================= helpers ================= */
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function shuffleArr(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-var LETTERS=['A','B','C','D','E'];
+var LETTERS=['A','B','C','D','E','F'];
 
 /* Mastery-style feedback: per-option explanations + Key Takeaway + mnemonic */
 function explHtml(q){
@@ -1071,7 +1104,7 @@ function renderStats(){
 function fwSolverHtml(){
   var q=QUESTIONS[fwQi], isSata=!!q.sata;
   var html='<div class="qcard" id="fwSolver" style="margin-bottom:14px">';
-  if(q.cs&&CASES[q.cs])html+='<div class="case-box"><div class="case-title">NGN 케이스 스터디 · 심부전 환자</div><p>'+esc(CASES[q.cs])+'</p></div>';
+  if(q.cs&&CASES[q.cs])html+='<div class="case-box"><div class="case-title">'+caseTitle(q.cs)+'</div><p>'+esc(CASES[q.cs])+'</p></div>';
   html+='<div class="q-cat">다시 풀기 · Q'+(fwQi+1)+' · '+esc(catName(q.c))+(isSata?' · SATA':'')+'</div>'
     +'<p class="q-text">'+esc(q.q.replace(/\s*\(SATA[^)]*\)\s*/gi,' ').trim())+(isSata?'<span class="sata">SATA · 모두 고르기</span>':'')+'</p>'
     +'<p class="q-sub">'+(isSata?'해당하는 보기를 모두 선택하세요 (Select All That Apply).':'보기 하나를 선택하세요.')+'</p><div class="opts">';
@@ -1308,7 +1341,7 @@ function renderPractice(){
   var cb=$('pqCase');
   if(q.cs&&CASES[q.cs]){
     cb.style.display='';
-    cb.innerHTML='<div class="case-title">NGN 케이스 스터디 · 심부전 환자</div><p>'+esc(CASES[q.cs])+'</p>';
+    cb.innerHTML='<div class="case-title">'+caseTitle(q.cs)+'</div><p>'+esc(CASES[q.cs])+'</p>';
   } else { cb.style.display='none'; cb.innerHTML=''; }
   $('pqCat').textContent='Q'+(qi+1)+' · '+catName(q.c)+(isSata?' · SATA':'');
   $('pqText').textContent=q.q.replace(/\s*\(SATA[^)]*\)\s*/gi,' ').trim();
@@ -1395,7 +1428,7 @@ var PLAN = [
  {w:7,range:'모성',terms:'5개',qs:'9개',goal:'태아심박·분만·산후',go:['practice','mat','모성 문제 풀기 →']},
  {w:8,range:'소아·정신',terms:'8개',qs:'10개',goal:'발달 단계·치료적 대화·리튬',go:['practice','peds','소아·정신 문제 풀기 →']},
  {w:9,range:'전 범위 복습 ①',terms:'전체',qs:'틀린 문제',goal:'약한 카테고리 집중',go:['quiz','all','단어 퀴즈 풀기 →']},
- {w:10,range:'전 범위 복습 ②',terms:'전체',qs:'84개 전부',goal:'문제 전량 다시 풀기',go:['practice','all','전체 문제 풀기 →']},
+ {w:10,range:'전 범위 복습 ②',terms:'전체',qs:'93개 전부',goal:'문제 전량 다시 풀기',go:['practice','all','전체 문제 풀기 →']},
  {w:11,range:'모의 주간',terms:'—',qs:'시간 재고 풀기',goal:'실전 감각 (85문항 페이스)',go:['practice','all','모의 풀기 →']},
  {w:12,range:'최종 정리',terms:'요약 프린트',qs:'오답만',goal:'요약본 암기 + 시험 예약',go:['summary',null,'단어장 보러 가기 →']}
 ];
@@ -1500,7 +1533,7 @@ function renderReviewQ(){
   var qi=list[rqPos], q=QUESTIONS[qi];
   var isSata=!!q.sata;
   var html='<div class="qcard">';
-  if(q.cs&&CASES[q.cs])html+='<div class="case-box"><div class="case-title">NGN 케이스 스터디 · 심부전 환자</div><p>'+esc(CASES[q.cs])+'</p></div>';
+  if(q.cs&&CASES[q.cs])html+='<div class="case-box"><div class="case-title">'+caseTitle(q.cs)+'</div><p>'+esc(CASES[q.cs])+'</p></div>';
   html+='<div class="q-cat">문제 복습 '+(rqPos+1)+' / '+list.length+' · Q'+(qi+1)+' · '+esc(catName(q.c))+(isSata?' · SATA':'')+'</div>'
     +'<p class="q-text">'+esc(q.q.replace(/\s*\(SATA[^)]*\)\s*/gi,' ').trim())+(isSata?'<span class="sata">SATA · 모두 고르기</span>':'')+'</p>'
     +'<p class="q-sub">'+(isSata?'해당하는 보기를 모두 선택하세요 (Select All That Apply).':'보기 하나를 선택하세요.')+'</p><div class="opts">';
