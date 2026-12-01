@@ -1,16 +1,14 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-192.png" />
 <link rel="manifest" href="manifest.webmanifest" />
-<meta name="theme-color" content="#0e6b5c" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="NCLEX 게임" />
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
 <title>Laura를 위한 NCLEX 단어 게임</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Archivo:wght@600;800&display=swap" rel="stylesheet">
@@ -165,6 +163,22 @@ table.sum td{display:block;padding:0;border:0}
 .feedback .verdict{font-weight:900;font-size:16.5px;margin-bottom:4px}
 .feedback.ok .verdict{color:var(--good)}
 .feedback.no .verdict{color:var(--bad)}
+/* Per-option explanations (Mastery style) */
+.expl-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.expl-item{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface)}
+.expl-item.is-ans{border-color:var(--good)}
+.expl-head{display:flex;gap:8px;align-items:flex-start}
+.expl-badge{flex:0 0 auto;font-size:11.5px;font-weight:900;border-radius:6px;padding:2px 8px;background:var(--surface2);color:var(--muted);margin-top:1px}
+.expl-item.is-ans .expl-badge{background:var(--good);color:#fff}
+.expl-item.is-no .expl-badge{background:var(--bad-soft);color:var(--bad)}
+.expl-opt{font-size:14.5px;font-weight:700;line-height:1.45}
+.expl-why{margin:5px 0 0;font-size:14px;line-height:1.55}
+.takeaway{margin-top:12px;background:var(--teal-soft);border:1.5px solid var(--teal);border-radius:10px;padding:11px 13px}
+.takeaway p{margin:3px 0 0;font-weight:800;font-size:15px;line-height:1.5}
+.tk-lbl{font-size:12px;font-weight:900;letter-spacing:.04em;color:var(--teal)}
+.mnemonic{margin-top:10px;background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:10px;padding:11px 13px}
+.mnemonic .tk-lbl{color:var(--amber)}
+.mnemonic p{margin:3px 0 0;font-size:14.5px;line-height:1.55}
 .action-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .btn{border:0;border-radius:12px;font-family:inherit;font-weight:900;font-size:15.5px;padding:13px 22px;min-height:50px}
 .btn.primary{background:var(--teal);color:#fff}
@@ -212,6 +226,28 @@ footer.note{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px sol
   .week-go{width:100%}
 }
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+/* Stats (기록) */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.stat-card{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:15px 16px}
+.stat-num{font-size:clamp(22px,6vw,27px);font-weight:900;line-height:1.15;letter-spacing:-.01em}
+.stat-lbl{color:var(--muted);font-size:13px;font-weight:700;margin-top:3px}
+.goal-bar{width:100%;height:9px;margin-top:9px}
+.goal-done{color:var(--good);font-weight:800;font-size:13px;margin-top:6px}
+.cat-row{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.cat-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.cat-name{font-weight:900;font-size:15px}
+.cat-meta{color:var(--muted);font-size:13px;font-weight:700}
+.cat-meta .weak-tag{color:var(--bad);font-weight:900}
+.cat-bar{height:9px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.cat-bar i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.cat-bar i.weak{background:var(--coral)}
+.wrong-item{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px 14px;font-family:inherit;margin-bottom:8px;min-height:52px}
+.wrong-item .wq-num{flex:0 0 auto;font-weight:900;color:var(--teal);font-size:14.5px}
+.wrong-item .wq-txt{flex:1;font-size:14.5px;line-height:1.45;min-width:0}
+.wrong-item .wq-cnt{flex:0 0 auto;background:var(--bad-soft);color:var(--bad);border-radius:999px;font-size:12px;font-weight:900;padding:2px 9px;margin-top:1px}
+.stats-reset{margin-top:26px;text-align:center}
+.reset-btn{border:1.5px solid var(--line);background:transparent;color:var(--muted);border-radius:10px;font-family:inherit;font-weight:700;font-size:13px;padding:9px 16px;min-height:40px}
+.reset-btn.armed{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
 /* ===== PRINT ===== */
 @media print{
   @page{margin:14mm}
@@ -322,7 +358,7 @@ footer.note{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px sol
   <section id="view-practice" class="view">
     <div class="pills no-print" id="pqPills"></div>
     <div class="quiz-head">
-      <span class="score-chip" id="pqProgress">문제 1 / 71</span>
+      <span class="score-chip" id="pqProgress">문제 1 / 84</span>
       <span class="score-chip" id="pqScore">맞힌 문제 0개</span>
     </div>
     <div class="qcard">
@@ -359,7 +395,7 @@ footer.note{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px sol
   <section id="view-plan" class="view">
     <div class="plan-intro">
       <h2>12주 완성 계획</h2>
-      <p>기준은 <b>하루 1.5~2시간, 주 6일 공부 + 1일 복습/휴식</b>. 하루 패턴은 <b>새 용어 카드 → 단어 퀴즈 → 문제 풀이 → 틀린 문제 다시 보기</b> 순서로 돌립니다. 게임 전체 분량은 용어 112개(어원 32개 포함), 문제 71개(NGN 케이스·어원 조립 포함)입니다.</p>
+      <p>기준은 <b>하루 1.5~2시간, 주 6일 공부 + 1일 복습/휴식</b>. 하루 패턴은 <b>새 용어 카드 → 단어 퀴즈 → 문제 풀이 → 틀린 문제 다시 보기</b> 순서로 돌립니다. 게임 전체 분량은 용어 112개(어원 32개 포함), 문제 84개(전 문항 보기별 해설 + 핵심 한 줄, NGN 케이스·어원 조립 포함)입니다.</p>
       <div class="plan-progress"><span id="planProgressText">완료 0 / 12주</span><div class="progress-bar plan-bar"><i id="planBar" style="width:0%"></i></div></div>
     </div>
     <div id="planBody"></div>
@@ -384,6 +420,14 @@ footer.note{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px sol
     </div>
   </section>
 
+  <!-- ===== STATS (기록) ===== -->
+  <section id="view-stats" class="view">
+    <div id="statsBody"></div>
+    <div class="stats-reset no-print">
+      <button class="reset-btn" id="statsResetBtn" onclick="resetStats()">기록 초기화</button>
+    </div>
+  </section>
+
 </div>
 
 <nav class="bottombar no-print" role="tablist" aria-label="학습 메뉴">
@@ -394,6 +438,7 @@ footer.note{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px sol
     <button id="tab-practice" onclick="showView('practice')"><span class="tb-ic">📝</span><span class="tb-lb">문제</span></button>
     <button id="tab-review" onclick="showView('review')"><span class="tb-ic">🔁</span><span class="tb-lb">복습</span><span class="tab-badge" id="reviewBadge" style="display:none"></span></button>
     <button id="tab-plan" onclick="showView('plan')"><span class="tb-ic">📅</span><span class="tb-lb">계획</span></button>
+    <button id="tab-stats" onclick="showView('stats')"><span class="tb-ic">📊</span><span class="tb-lb">기록</span></button>
   </div>
 </nav>
 
@@ -401,15 +446,16 @@ footer.note{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px sol
   <div class="help-panel" role="dialog" aria-modal="true" aria-label="도움말">
     <button class="help-close" onclick="toggleHelp(false)" aria-label="도움말 닫기">✕</button>
     <h2>도움말 · 사용법</h2>
-    <p>조지아주 간호사 면허 시험(NCLEX-RN) 준비용 학습 게임입니다. 용어 <b>112개</b>(어원 32개 포함), 실제 시험 형식의 연습문제 <b>71문항</b>(NGN 케이스 스터디·SATA·약물 계산·어원 조립 포함), 12주 학습 계획으로 구성되어 있습니다.</p>
+    <p>조지아주 간호사 면허 시험(NCLEX-RN) 준비용 학습 게임입니다. 용어 <b>112개</b>(어원 32개 포함), 실제 시험 형식의 연습문제 <b>84문항</b>(NGN 케이스 스터디·SATA·약물 계산·어원 조립 포함), 12주 학습 계획으로 구성되어 있습니다.</p>
     <h3>하단 메뉴</h3>
     <ul>
       <li><b>🃏 카드</b> — 카드를 눌러 뒤집고, 좌우로 밀어(스와이프) 다음·이전 카드로 넘깁니다. 키보드 ← →도 됩니다.</li>
       <li><b>📋 단어장</b> — 전체 단어를 카테고리별로 모아 본 요약입니다. 위쪽에 고정된 카테고리를 누르면 그 위치로 바로 이동합니다.</li>
       <li><b>✏️ 퀴즈</b> — 단어 뜻을 맞히는 4지선다 퀴즈입니다.</li>
-      <li><b>📝 문제</b> — 실제 시험 형식의 연습문제입니다. SATA 문제는 해당하는 보기를 모두 고른 뒤 정답 확인을 누르세요.</li>
+      <li><b>📝 문제</b> — 실제 시험 형식의 연습문제입니다. SATA 문제는 해당하는 보기를 모두 고른 뒤 정답 확인을 누르세요. 정답 확인 후에는 보기마다 왜 맞고 왜 틀렸는지 알려주는 <b>보기별 해설</b>과 <b>핵심 한 줄(Key Takeaway)</b>이 나옵니다.</li>
       <li><b>🔁 복습</b> — 틀린 것만 모아 반복하는 화면입니다.</li>
       <li><b>📅 계획</b> — 12주 학습 계획과 조지아 신청 체크리스트입니다.</li>
+      <li><b>📊 기록</b> — 연속 학습일, 오늘 목표 진행, 카테고리별 정답률, 자주 틀리는 문제를 모아 보는 화면입니다. 문제·퀴즈를 풀 때마다 이 기기에 자동 저장됩니다.</li>
     </ul>
     <h3>복습 방식 (간격 반복)</h3>
     <p>카드에서 <b>😖 아직 몰라요</b>를 누르거나 퀴즈·문제에서 틀리면 복습 목록에 자동으로 쌓입니다. 복습에서 <b>맞히면 목록에서 빠지고</b>, 틀리면 남아서 다시 나옵니다. 짧게 자주 되풀이하는 간격 반복(spaced repetition) 방식이라, 한 번에 몰아서 외우는 것보다 훨씬 오래 기억됩니다.</p>
@@ -573,87 +619,271 @@ var KEYNUMS = {
  roots:[['100/분 초과','tachy- 빈맥 기준'],['60/분 미만','brady- 서맥 기준'],['400mL/일 미만','oliguria 핍뇨 기준']]
 };
 
-/* ================= DATA: 34 questions (nclex-questions.md 그대로) ================= */
+/* ================= DATA: 84 questions ================= */
 var QUESTIONS = [
- {c:'pharm',q:'A client taking lisinopril reports a persistent, dry, nonproductive cough. What is the nurse\u2019s best understanding of this finding?',o:['It indicates the dose is too low','It is a common side effect of ACE inhibitors and should be reported to the provider','It means the client is developing pneumonia','The client should stop the medication immediately and skip future doses'],a:[1],e:'마른기침은 ACE 억제제의 대표 부작용. 임의로 끊지 말고 의료진에게 보고하면 ARB(-sartan)로 바꾸는 경우가 많다.'},
- {c:'pharm',q:'Before administering metoprolol, which assessment is most important?',o:['Temperature','Apical pulse and blood pressure','Respiratory rate only','Bowel sounds'],a:[1],e:'베타차단제는 맥박과 혈압을 낮춘다. 보통 맥박 60 미만이면 투여를 보류하고 보고한다.'},
- {c:'pharm',q:'A client taking digoxin and furosemide reports nausea and seeing yellow halos around lights. The nurse should suspect:',o:['Hypoglycemia','Digoxin toxicity','Dehydration only','A normal drug effect'],a:[1],e:'오심 + 노란 halo(황시증)는 디곡신 독성의 전형적 징후. furosemide로 칼륨이 빠지면 독성 위험이 더 커진다. 디곡신 수치와 K+를 확인한다.'},
- {c:'pharm',q:'Which statement by a client taking warfarin indicates correct understanding?',o:['"I can take ibuprofen whenever I have pain."','"I will report bleeding gums or unusual bruising."','"I should stop eating all green vegetables."','"I do not need follow-up blood tests."'],a:[1],e:'와파린은 출혈 징후 보고가 핵심 교육. NSAIDs(ibuprofen)는 출혈 위험을 높이고, 비타민 K 음식은 끊는 게 아니라 일정하게 유지하며, INR 검사를 정기적으로 한다.'},
- {c:'pharm',q:'Which insulin can be given intravenously?',o:['Insulin glargine','NPH insulin','Regular insulin','Insulin aspart only'],a:[2],e:'IV로 줄 수 있는 인슐린은 Regular insulin뿐이다. 나머지는 피하주사 전용.'},
- {c:'pharm',q:'A client receiving morphine has a respiratory rate of 8/min and is difficult to arouse. The nurse\u2019s priority action is to:',o:['Document the finding and recheck in 1 hour','Administer naloxone as prescribed and support respirations','Give the next scheduled dose early','Encourage oral fluids'],a:[1],e:'아편유사제의 호흡 억제는 해독제 naloxone으로 되돌린다. ABC — 호흡이 항상 우선.'},
- {c:'lab',q:'A client\u2019s potassium level is 6.2 mEq/L. Which ECG finding should the nurse expect?',o:['Flattened T waves','Peaked T waves','Prolonged PR interval only','No ECG changes occur with potassium'],a:[1],e:'고칼륨혈증 = peaked T wave. 칼륨 6.2는 심정지로 이어질 수 있는 응급 수치다.'},
- {c:'lab',q:'A client with a sodium level of 120 mEq/L is confused and restless. The nurse\u2019s priority is to:',o:['Encourage large amounts of water','Institute seizure precautions and monitor neurologic status','Restrict all oral intake permanently','Ambulate the client independently'],a:[1],e:'저나트륨혈증은 뇌에 먼저 온다 — 혼란, 경련 위험. 경련 예방 조치와 신경계 관찰이 우선.'},
- {c:'lab',q:'A client receiving chemotherapy has a WBC count of 2,500/mm\u00B3. The nurse should:',o:['Place the client in a room with a client who has an infection','Implement neutropenic precautions, including a private room and no fresh flowers or raw foods','Encourage visits from large groups','Take no special action'],a:[1],e:'백혈구가 낮으면 감염에 무방비. 역격리(보호격리) — 1인실, 생화·생식 금지, 방문 제한.'},
- {c:'lab',q:'A client with a creatinine level of 2.8 mg/dL is scheduled for a CT scan with IV contrast. The nurse should:',o:['Proceed without concern','Notify the provider before the test because contrast can further damage the kidneys','Encourage the client to skip fluids for 24 hours','Hold all medications for a week'],a:[1],e:'크레아티닌 2.8은 신장 기능 저하. 조영제는 신독성이 있어 사전 보고와 수분 공급 계획이 필요하다.'},
- {c:'lab',q:'A client\u2019s platelet count is 40,000/mm\u00B3. Which action is appropriate?',o:['Administer an IM injection','Use a soft toothbrush and implement bleeding precautions','Encourage contact sports','Apply firm pressure for only 1 second after venipuncture'],a:[1],e:'혈소판이 낮으면 출혈 예방이 핵심 — 부드러운 칫솔, IM 주사 피하기, 멍·출혈 관찰.'},
- {c:'safety',q:'A client with suspected pulmonary tuberculosis should be placed on:',o:['Droplet precautions in a regular room','Airborne precautions in a negative-pressure room, with staff wearing N95 respirators','Contact precautions only','No precautions'],a:[1],e:'결핵은 공기 전파 — 음압실 + N95. 홍역·수두도 같은 그룹(MTV).'},
- {c:'safety',q:'After caring for a client with Clostridioides difficile (C. diff) diarrhea, the nurse should clean the hands with:',o:['Alcohol-based hand sanitizer','Soap and water','Gloves only, no hand hygiene','A dry paper towel'],a:[1],e:'C. diff 포자는 알코올로 죽지 않는다. 반드시 비누와 물로 씻는다. NCLEX 단골 함정.'},
- {c:'safety',q:'A client has a draining wound positive for MRSA. The nurse should use:',o:['Airborne precautions','Contact precautions — gloves and gown','No precautions if the wound is covered','Droplet precautions'],a:[1],e:'MRSA는 접촉 전파 — 장갑과 가운. 상처 배액이 닿는 모든 표면이 오염원.'},
- {c:'safety',q:'A fire starts in a client\u2019s room. Using RACE, the nurse\u2019s first action is to:',o:['Extinguish the fire','Rescue the client from immediate danger','Sound the alarm and then document','Confine the fire by closing doors first'],a:[1],e:'RACE는 Rescue가 첫 번째. 사람 구조 → 경보 → 차단 → 소화 순서.'},
- {c:'safety',q:'A client is having a tonic-clonic seizure. The nurse should: (SATA — select all that apply)',o:['Insert a padded tongue blade into the mouth','Turn the client to the side','Time the seizure','Protect the head from injury','Restrain the client\u2019s limbs firmly'],a:[1,2,3],sata:true,e:'입에 아무것도 넣지 않고, 억지로 붙잡지 않는다. 옆으로 눕혀 기도를 지키고, 머리를 보호하고, 시간을 잰다.'},
- {c:'safety',q:'An older adult client at risk for falls is in bed for the night. The safest action is to:',o:['Raise all four side rails and leave the call bell on the table','Keep the bed in the lowest position with the call bell within reach','Turn off all lights so the client sleeps','Apply restraints prophylactically'],a:[1],e:'침대 최저 위치 + 콜벨 손 닿는 곳. 억제대는 예방 목적으로 쓰지 않는다.'},
- {c:'priority',q:'Which client should the nurse assess first?',o:['A client with chronic COPD whose oxygen saturation is 90%','A postoperative client who suddenly reports chest pain and shortness of breath','A client scheduled for discharge teaching','A client with a blood glucose of 180 mg/dL before lunch'],a:[1],e:'수술 후 갑작스러운 흉통·호흡곤란은 폐색전증 의심 — 급성·불안정이 만성·안정보다 항상 먼저. ABC.'},
- {c:'priority',q:'Which task can the nurse delegate to unlicensed assistive personnel (UAP)?',o:['Assessing a client\u2019s pain level','Teaching a client how to use an incentive spirometer','Ambulating a stable postoperative client','Evaluating whether pain medication was effective'],a:[2],e:'평가·교육·판단(evaluation)은 위임 불가. 안정 환자의 보행 같은 일상 업무는 위임할 수 있다.'},
- {c:'priority',q:'Which assignment is most appropriate for an LPN/LVN?',o:['Performing the initial assessment of a newly admitted client','Administering oral medications to a stable client','Developing the plan of care for a complex client','Administering IV push chemotherapy'],a:[1],e:'LPN은 안정 환자의 경구 투약 가능. 초기 평가·간호계획·IV push는 RN 영역.'},
- {c:'priority',q:'A nurse is caring for four clients. Based on Maslow\u2019s hierarchy, which need takes priority?',o:['A client who feels lonely and wants visitors','A client with an oxygen saturation of 88%','A client who wants to discuss self-esteem issues','A client requesting a chaplain visit'],a:[1],e:'생리적 욕구(산소)가 사랑·존중·영적 욕구보다 먼저다.'},
- {c:'priority',q:'The charge nurse is making assignments. The most experienced nurse should be assigned to:',o:['A stable client awaiting discharge','A client with a new tracheostomy who has frequent secretions','A client receiving routine wound care','A client who needs a bed bath'],a:[1],e:'가장 불안정하고 기도 관리가 필요한 환자에게 가장 숙련된 간호사.'},
- {c:'priority',q:'A nurse receives four new orders. Which should be carried out first?',o:['Administer a scheduled vitamin to a stable client','Obtain a stat ECG for a client reporting crushing chest pain','Document the morning assessment','Change bed linens for a client going home tomorrow'],a:[1],e:'흉통은 시간 싸움 — stat 심전도가 모든 일상 업무보다 먼저.'},
- {c:'mat',q:'The fetal heart rate monitor shows late decelerations. The nurse\u2019s priority actions include: (SATA)',o:['Reposition the client to the left side','Increase the oxytocin infusion','Discontinue the oxytocin infusion','Administer oxygen by mask','Notify the provider'],a:[0,2,3,4],sata:true,e:'후기 하강 = 태반 기능 부전. 왼쪽으로 눕히고, 자궁수축제(oxytocin)는 끄고, 산소를 주고, 보고한다. oxytocin을 올리는 건 정반대.'},
- {c:'mat',q:'A client with preeclampsia receiving magnesium sulfate has a respiratory rate of 10/min and absent deep tendon reflexes. The nurse should:',o:['Continue the infusion and document','Stop the infusion and prepare calcium gluconate','Increase the infusion rate','Give a bolus of IV fluids rapidly'],a:[1],e:'호흡 억제 + 반사 소실은 마그네슘 독성. 주입을 멈추고 해독제 calcium gluconate를 준비한다.'},
- {c:'mat',q:'One hour after delivery, the nurse finds the client\u2019s fundus boggy (soft) with heavy vaginal bleeding. The first action is to:',o:['Notify the provider and leave the room to get supplies','Massage the fundus until it becomes firm','Encourage the client to ambulate','Document the finding and reassess in 30 minutes'],a:[1],e:'물렁한 자궁 = 자궁 이완이 산후 출혈의 주원인. 단단해질 때까지 마사지가 1순위.'},
- {c:'mat',q:'A client\u2019s last menstrual period (LMP) began June 10. Using Naegele\u2019s rule, the estimated due date is:',o:['March 3','March 17','September 17','April 10'],a:[1],e:'6월 10일 − 3개월 = 3월 10일, +7일 = 3월 17일, +1년.'},
- {c:'mat',q:'During labor, the normal fetal heart rate range is:',o:['80–100 bpm','110–160 bpm','160–200 bpm','60–100 bpm'],a:[1],e:'태아 심박 정상은 110–160. 어른 심박수와 헷갈리면 오답.'},
- {c:'peds',q:'A client with epiglottitis is drooling and sitting in a tripod position. The nurse should avoid:',o:['Keeping the child calm with a parent present','Examining the throat with a tongue depressor','Preparing for possible intubation','Monitoring oxygen saturation'],a:[1],e:'후두개염에서 혀억압자로 목을 보면 기도가 완전히 막힐 수 있다. 절대 직접 들여다보지 않는다. 소아 문제 단골.'},
- {c:'peds',q:'At a 6-month well-child visit, which finding is expected?',o:['The child walks independently','Birth weight has tripled','The child sits with support and birth weight has doubled','The child speaks in short sentences'],a:[2],e:'6개월 = 앉기(지지), 체중 2배, 이유식 시작. 체중 3배와 걷기·첫 단어는 12개월.'},
- {c:'peds',q:'A client on lithium has coarse tremors, diarrhea, and confusion. The nurse should:',o:['Give the next dose with food','Hold the dose and notify the provider — these are signs of lithium toxicity','Encourage the client to drink less water','Document as expected side effects'],a:[1],e:'굵은 떨림·설사·혼란은 리튬 독성. 치료 범위가 좁은 약(0.6–1.2)이라 독성 징후를 외워둬야 한다.'},
- {c:'peds',q:'A suicidal client tells the nurse, "I just can\u2019t go on." The nurse\u2019s best response is:',o:['"You shouldn\u2019t think that way."','"Have you thought about how you would harm yourself?"','"Everything will be fine, don\u2019t worry."','Change the subject to something cheerful'],a:[1],e:'자살 계획을 직접 묻는 것은 위험을 높이지 않고 오히려 평가의 핵심이다. 거짓 안심과 훈계는 오답.'},
- {c:'peds',q:'A client with schizophrenia says, "The voices are telling me I\u2019m bad." The nurse\u2019s most therapeutic response is:',o:['"There are no voices; it\u2019s just your illness."','"I don\u2019t hear the voices, but I believe they are real for you. What are they saying?"','"Try to ignore them and watch TV."','"Why do you think you hear voices?"'],a:[1],e:'환청을 부정하지도 동조하지도 않고, 환자의 경험을 인정하면서 현실을 제시한다. "왜?"라는 질문은 치료적이지 않다.'},
- {c:'peds',q:'A crying client says, "I feel so worthless since I lost my job." The most therapeutic response is:',o:['"You are not worthless at all."','"Tell me more about what has been happening since you lost your job."','"Lots of people lose jobs; you\u2019ll find another."','"Why do you feel worthless?"'],a:[1],e:'개방형 질문으로 더 말하게 하는 것이 치료적 의사소통. 거짓 안심(A·C)과 "왜?"(D)는 차단 기법이라 오답.'},
+ {c:'pharm',q:'A client taking lisinopril reports a persistent, dry, nonproductive cough. What is the nurse\u2019s best understanding of this finding?',o:['It indicates the dose is too low','It is a common side effect of ACE inhibitors and should be reported to the provider','It means the client is developing pneumonia','The client should stop the medication immediately and skip future doses'],a:[1],
+  x:['용량이 부족하면 기침이 아니라 혈압 조절이 안 되는 문제로 나타난다. 마른기침은 용량과 무관하게 ACE 억제제 자체의 부작용이다.','ACE 억제제는 브라디키닌 분해를 막아 마른기침을 흔히 일으킨다. 의료진에게 보고하면 ARB(-sartan 계열)로 교체하는 경우가 많다.','폐렴이라면 발열·가래·호흡기 증상이 동반된다. 열 없이 지속되는 마른기침만으로는 폐렴으로 보지 않는다.','부작용이 있어도 환자가 임의로 혈압약을 끊으면 혈압이 급격히 오를 수 있다. 중단 여부는 의료진이 결정한다.'],
+  k:'ACE 억제제(-pril)의 마른기침 = 대표 부작용. 임의로 끊지 말고 보고하면 ARB로 교체.'},
+ {c:'pharm',q:'Before administering metoprolol, which assessment is most important?',o:['Temperature','Apical pulse and blood pressure','Respiratory rate only','Bowel sounds'],a:[1],
+  x:['체온은 베타차단제의 주요 작용과 직접 관련이 없어 투여 전 필수 평가가 아니다.','베타차단제는 심박수와 혈압을 낮춘다. 투여 전 apical pulse와 혈압을 재고, 맥박 60/분 미만이면 보류하고 보고하는 것이 원칙이다.','호흡수도 중요하지만 베타차단제의 핵심 위험은 서맥과 저혈압이다. 호흡만으로는 부족하다.','장음은 베타차단제 투여 전 평가와 관련이 없다.'],
+  k:'베타차단제(-olol) 투여 전 = 맥박 + 혈압. 맥박 60 미만이면 보류·보고.'},
+ {c:'pharm',q:'A client taking digoxin and furosemide reports nausea and seeing yellow halos around lights. The nurse should suspect:',o:['Hypoglycemia','Digoxin toxicity','Dehydration only','A normal drug effect'],a:[1],
+  x:['저혈당의 증상은 식은땀·떨림·공복감이다. 노란 halo(황시증)는 혈당 문제의 징후가 아니다.','오심·식욕부진과 함께 노랗게 보이는 황시증(yellow halos)은 디곡신 독성의 전형적인 시각 증상이다. Furosemide로 칼륨이 빠지면 독성 위험이 더 커지므로 디곡신 수치와 K+를 확인한다.','탈수만으로 황시증이 생기지는 않는다. 이뇨제를 함께 쓰는 환자에서 이 조합은 독성을 먼저 의심해야 한다.','황시증은 정상적인 약효가 아니라 독성의 경고 신호다. 정상 반응으로 넘기면 위험하다.'],
+  k:'디곡신 독성 신호 = 오심 · 황시증 · 부정맥. 저칼륨이 독성을 부른다.'},
+ {c:'pharm',q:'Which statement by a client taking warfarin indicates correct understanding?',o:['"I can take ibuprofen whenever I have pain."','"I will report bleeding gums or unusual bruising."','"I should stop eating all green vegetables."','"I do not need follow-up blood tests."'],a:[1],
+  x:['Ibuprofen 같은 NSAIDs는 혈소판 기능을 억제해 와파린과 함께 쓰면 출혈 위험이 크게 오른다. 진통제는 의료진과 상의해야 한다.','와파린 복용 중에는 잇몸 출혈·쉽게 드는 멍·혈뇨 같은 출혈 징후를 발견 즉시 보고하는 것이 핵심 안전 교육이다.','비타민 K가 많은 녹색 채소를 완전히 끊을 필요는 없다. 섭취량을 일정하게 유지하는 것이 중요하다 — 갑자기 끊거나 늘리면 INR이 흔들린다.','와파린은 INR 혈액검사로 효과를 정기적으로 확인해야 조절이 가능하다. 검사가 필요 없다는 말은 틀렸다.'],
+  k:'와파린 교육 = 출혈 징후 보고 + INR 정기 검사 + 비타민 K 음식은 끊지 말고 일정하게.'},
+ {c:'pharm',q:'Which insulin can be given intravenously?',o:['Insulin glargine','NPH insulin','Regular insulin','Insulin aspart only'],a:[2],
+  x:['Glargine은 지속형 인슐린으로 피하 전용이다. IV로 주면 안 된다.','NPH는 현탁액(뿌연 인슐린)이라 피하주사 전용이다.','IV로 투여할 수 있는 인슐린은 Regular insulin이 유일하다. DKA나 고칼륨혈증 치료에서 IV 인슐린이 필요할 때 쓰는 것도 Regular다.','Aspart는 초속효성이지만 피하주사(또는 인슐린 펌프) 전용이다.'],
+  k:'IV 가능한 인슐린은 Regular 단 하나. 나머지는 전부 피하 전용.'},
+ {c:'pharm',q:'A client receiving morphine has a respiratory rate of 8/min and is difficult to arouse. The nurse\u2019s priority action is to:',o:['Document the finding and recheck in 1 hour','Administer naloxone as prescribed and support respirations','Give the next scheduled dose early','Encourage oral fluids'],a:[1],
+  x:['호흡수 8회/분은 생명을 위협하는 수치다. 기록하고 한 시간 기다리는 동안 호흡이 멈출 수 있다.','아편유사제의 호흡 억제는 해독제 naloxone으로 되돌릴 수 있다. 투여와 함께 기도 유지·호흡 보조를 하고 계속 모니터링한다.','호흡이 억제된 상태에서 다음 용량을 더 주는 것은 상태를 악화시키는 정반대의 행동이다.','의식이 떨어진 환자에게 입으로 물을 주는 것은 흡인 위험이 있고 호흡 억제를 해결하지도 못한다.'],
+  k:'오피오이드 + 호흡수 12 미만 + 깨우기 힘듦 = naloxone. ABC에서 호흡이 항상 먼저.'},
+ {c:'lab',q:'A client\u2019s potassium level is 6.2 mEq/L. Which ECG finding should the nurse expect?',o:['Flattened T waves','Peaked T waves','Prolonged PR interval only','No ECG changes occur with potassium'],a:[1],
+  x:['T파가 납작해지는 것(flattened T)은 저칼륨혈증의 소견이다. 고칼륨과 반대 방향이다.','고칼륨혈증의 대표 ECG 변화는 뾰족하게 솟은 peaked T wave다. 칼륨 6.2는 심정지로 이어질 수 있는 응급 수치다.','PR 간격 연장은 주로 방실차단이나 디곡신 효과 등에서 본다. 고칼륨의 대표 소견은 아니다.','칼륨은 심장 전기 전도에 직접 관여하므로 이상이 있으면 ECG 변화가 나타날 수 있다. "변화 없음"은 틀렸다.'],
+  k:'고칼륨 = peaked T wave, 저칼륨 = flattened T wave. 방향으로 구분한다.'},
+ {c:'lab',q:'A client with a sodium level of 120 mEq/L is confused and restless. The nurse\u2019s priority is to:',o:['Encourage large amounts of water','Institute seizure precautions and monitor neurologic status','Restrict all oral intake permanently','Ambulate the client independently'],a:[1],
+  x:['저나트륨혈증에서 물을 많이 마시면 나트륨이 더 희석돼 뇌부종과 경련이 악화된다. 정반대의 행동이다.','나트륨 120은 심한 저나트륨혈증으로 뇌세포에 먼저 영향을 준다. 혼란·안절부절은 그 신호이며, 경련 예방 조치와 신경학적 상태의 지속 관찰이 우선이다.','금식을 영구적으로 유지할 문제는 아니다. 원인과 수분 제한은 의료진 지시에 따라 조절한다.','혼란스러운 환자를 혼자 걷게 하면 낙상 위험이 크다. 안전이 우선이다.'],
+  k:'저나트륨은 뇌가 먼저 — 혼란·경련. 경련 예방 + 신경계 관찰이 우선순위.'},
+ {c:'lab',q:'A client receiving chemotherapy has a WBC count of 2,500/mm\u00B3. The nurse should:',o:['Place the client in a room with a client who has an infection','Implement neutropenic precautions, including a private room and no fresh flowers or raw foods','Encourage visits from large groups','Take no special action'],a:[1],
+  x:['감염이 있는 환자와 같은 방을 쓰면 교차감염 위험이 커진다. 면역이 떨어진 환자는 분리해야 한다.','WBC 2,500은 호중구 감소 수준으로 감염에 무방비다. 1인실 보호격리(역격리), 생화·흙 묻은 음식·생식 금지, 방문 제한이 표준이다.','단체 방문은 감염 노출을 늘린다. 방문은 제한하고 아픈 방문객은 오지 못하게 한다.','백혈구 감소는 감염 예방 조치가 반드시 필요한 상태다. 아무 조치도 하지 않는 것은 방치다.'],
+  k:'백혈구 감소 = 보호격리. 1인실 · 생화 금지 · 생식 금지 · 방문 제한.'},
+ {c:'lab',q:'A client with a creatinine level of 2.8 mg/dL is scheduled for a CT scan with IV contrast. The nurse should:',o:['Proceed without concern','Notify the provider before the test because contrast can further damage the kidneys','Encourage the client to skip fluids for 24 hours','Hold all medications for a week'],a:[1],
+  x:['크레아티닌 2.8은 신장 기능이 이미 나빠진 상태다. 조영제를 그대로 쓰면 신손상이 더 진행될 수 있다.','IV 조영제는 신독성이 있다. 신기능이 저하된 환자는 검사 전에 의료진에게 알려 수분 공급 계획이나 검사 변경을 결정해야 한다.','수분을 끊으면 탈수로 신장이 더 나빠진다. 조영제 검사 전후에는 오히려 수분 공급이 보호가 된다.','모든 약을 일주일간 중단하는 것은 불필요하고 위험하다. 필요한 약 조정은 의료진이 개별적으로 결정한다.'],
+  k:'크레아티닌 상승 + 조영제 검사 = 사전 보고. 조영제는 신독성, 수분 공급이 예방.'},
+ {c:'lab',q:'A client\u2019s platelet count is 40,000/mm\u00B3. Which action is appropriate?',o:['Administer an IM injection','Use a soft toothbrush and implement bleeding precautions','Encourage contact sports','Apply firm pressure for only 1 second after venipuncture'],a:[1],
+  x:['혈소판 40,000에서는 근육주사 부위에서 큰 혈종이나 출혈이 생길 수 있어 IM 주사를 피한다.','혈소판이 낮으면 출혈 예방이 핵심이다. 부드러운 칫솔로 잇몸 출혈을 막고, 멍·출혈 징후를 관찰하며 외상을 피하게 한다.','접촉 스포츠는 외상과 내출혈 위험이 커서 금기다.','채혈 후 지혈은 평소보다 오래(최소 5분 이상) 눌러야 한다. 1초는 전혀 부족하다.'],
+  k:'혈소판 감소 = 출혈 예방. 부드러운 칫솔 · IM 금지 · 지혈은 오래.'},
+ {c:'safety',q:'A client with suspected pulmonary tuberculosis should be placed on:',o:['Droplet precautions in a regular room','Airborne precautions in a negative-pressure room, with staff wearing N95 respirators','Contact precautions only','No precautions'],a:[1],
+  x:['비말 격리는 인플루엔자 같은 큰 물방울 전파용이다. 결핵균은 공기 중에 오래 떠다녀 비말 격리로는 부족하다.','결핵은 공기 전파 질환이다. 음압 격리실에 입실시키고, 의료진은 밀착형 N95 호흡보호구를 착용한다. 홍역·수두도 같은 공기 격리 그룹(MTV)이다.','접촉 격리만으로는 공기 중 비말핵을 막을 수 없다.','격리를 하지 않으면 다른 환자와 직원에게 전파된다.'],
+  k:'결핵·홍역·수두(MTV) = 공기 격리. 음압실 + N95, 문은 닫아둔다.'},
+ {c:'safety',q:'After caring for a client with Clostridioides difficile (C. diff) diarrhea, the nurse should clean the hands with:',o:['Alcohol-based hand sanitizer','Soap and water','Gloves only, no hand hygiene','A dry paper towel'],a:[1],
+  x:['C. diff는 포자(spore)를 만드는 균이라 알코올이 포자를 죽이지 못한다. 손 소독제만으로는 부족하다.','포자는 비누와 물의 마찰로 씻어내야 제거된다. C. diff 환자 간호 후에는 반드시 비누 손씻기가 규칙이다.','장갑을 꼈다고 손위생을 생략할 수 없다. 장갑 제거 후에도 손씻기가 필요하다.','마른 수건으로 닦는 것만으로는 포자가 제거되지 않는다.'],
+  k:'C. diff = 알코올 무효. 반드시 비누 + 물로 손씻기. NCLEX 단골 함정.'},
+ {c:'safety',q:'A client has a draining wound positive for MRSA. The nurse should use:',o:['Airborne precautions','Contact precautions — gloves and gown','No precautions if the wound is covered','Droplet precautions'],a:[1],
+  x:['MRSA는 공기로 전파되지 않는다. 공기 격리(음압실·N95)는 필요 없다.','배액이 있는 MRSA 상처는 접촉 전파의 전형이다. 간호 시 장갑과 가운을 착용하고 전용 물품을 쓰는 접촉 격리가 맞다.','상처가 덮여 있어도 배액이 새거나 접촉으로 옮을 수 있어 격리를 생략할 수 없다.','비말 격리는 기침·재채기의 큰 물방울용이다. 상처 배액에는 접촉 격리가 맞다.'],
+  k:'MRSA·VRE·C. diff = 접촉 격리. 장갑 + 가운이 기본.'},
+ {c:'safety',q:'A fire starts in a client\u2019s room. Using RACE, the nurse\u2019s first action is to:',o:['Extinguish the fire','Rescue the client from immediate danger','Sound the alarm and then document','Confine the fire by closing doors first'],a:[1],
+  x:['소화(Extinguish)는 RACE의 마지막 단계다. 사람이 위험한 곳에 있는데 불부터 끄러 가면 안 된다.','RACE의 첫 단계는 Rescue — 위험에 처한 환자를 즉시 안전한 곳으로 옮기는 것이다. 그다음 Alarm(경보), Confine(문 닫아 차단), Extinguish(소화) 순이다.','경보는 두 번째 단계다. 그리고 기록은 상황이 끝난 뒤의 일이다.','문을 닫아 불을 가두는 Confine은 구조와 경보 다음 단계다.'],
+  k:'RACE = 구조(Rescue) → 경보(Alarm) → 차단(Confine) → 소화(Extinguish). 사람이 먼저.'},
+ {c:'safety',q:'A client is having a tonic-clonic seizure. The nurse should: (SATA — select all that apply)',o:['Insert a padded tongue blade into the mouth','Turn the client to the side','Time the seizure','Protect the head from injury','Restrain the client\u2019s limbs firmly'],a:[1,2,3],sata:true,
+  x:['발작 중 입에 물건을 넣으면 치아 손상·기도 폐쇄·흡인이 생긴다. 절대 넣지 않는다.','옆으로 눕히면(side-lying) 분비물이 기도로 들어가는 것을 막고 기도를 지킬 수 있다.','발작 지속 시간을 재는 것은 치료 결정(장기 발작 여부 판단)에 필수 기록이다.','경련 중 부딪혀 다치지 않도록 머리 아래에 부드러운 것을 받쳐 보호한다.','팔다리를 억지로 붙잡으면 골절·근육 손상이 생긴다. 억제하지 않는다.'],
+  k:'발작 간호 = 옆으로 · 머리 보호 · 시간 재기. 입에 넣기·억지로 붙잡기는 금지.'},
+ {c:'safety',q:'An older adult client at risk for falls is in bed for the night. The safest action is to:',o:['Raise all four side rails and leave the call bell on the table','Keep the bed in the lowest position with the call bell within reach','Turn off all lights so the client sleeps','Apply restraints prophylactically'],a:[1],
+  x:['네 개 난간을 다 올리는 것은 오히려 억제에 가깝고, 넘어가려다 더 높은 곳에서 떨어질 수 있다. 콜벨이 닿지 않는 곳에 있는 것도 문제다.','침대를 가장 낮은 위치에 두고 콜벨을 손 닿는 곳에 두는 것이 낙상 예방의 기본이다. 야간 라운딩과 미끄럼 방지 양말도 함께 한다.','불을 다 끄면 화장실에 가려고 일어났다가 넘어질 위험이 더 커진다. 야간등을 둔다.','억제대를 예방 목적으로 쓰는 것은 금지다. 낙상 예방은 환경 조정으로 한다.'],
+  k:'낙상 예방 = 침대 최저 위치 + 콜벨 손 닿는 곳. 예방용 억제대는 없다.'},
+ {c:'priority',q:'Which client should the nurse assess first?',o:['A client with chronic COPD whose oxygen saturation is 90%','A postoperative client who suddenly reports chest pain and shortness of breath','A client scheduled for discharge teaching','A client with a blood glucose of 180 mg/dL before lunch'],a:[1],
+  x:['COPD 환자의 평소 산소포화도가 88~92%인 경우도 많다. 만성적이고 평소와 같은 수치라면 응급 우선순위는 아니다.','수술 후 갑자기 생긴 흉통과 호흡곤란은 폐색전증(pulmonary embolism)의 전형적 신호로, 급성·불안정 상태다. ABC 기준으로 가장 먼저 평가한다.','퇴원 교육은 중요하지만 안정된 환자의 일이라 응급 평가보다 뒤다.','혈당 180은 관리가 필요하지만 즉각적인 생명 위협은 아니다.'],
+  k:'우선순위는 급성·불안정 > 만성·안정. 수술 후 갑작스러운 흉통·호흡곤란 = 폐색전증 의심.'},
+ {c:'priority',q:'Which task can the nurse delegate to unlicensed assistive personnel (UAP)?',o:['Assessing a client\u2019s pain level','Teaching a client how to use an incentive spirometer','Ambulating a stable postoperative client','Evaluating whether pain medication was effective'],a:[2],
+  x:['통증 평가는 간호 평가(assessment)라서 RN이 직접 해야 한다. 위임할 수 없다.','흡인 폐활량계(incentive spirometer) 사용 교육은 teaching 영역이라 위임할 수 없다.','안정된 수술 후 환자의 보행 보조는 일상적·반복적 업무라 UAP에게 위임할 수 있다. 단, 환자 상태가 안정적인지 먼저 판단하는 것은 RN의 몫이다.','진통제가 효과가 있었는지 판단하는 것은 evaluation(평가)이라 위임할 수 없다.'],
+  k:'위임 금지 3종 = 평가(assessment) · 교육(teaching) · 판단(evaluation). 일상 업무만 위임 가능.'},
+ {c:'priority',q:'Which assignment is most appropriate for an LPN/LVN?',o:['Performing the initial assessment of a newly admitted client','Administering oral medications to a stable client','Developing the plan of care for a complex client','Administering IV push chemotherapy'],a:[1],
+  x:['신규 입원 환자의 초기 평가는 RN만 할 수 있다.','안정된 환자에게 정해진 경구약을 투여하는 것은 LPN/LVN의 업무 범위 안에 있다.','복잡한 환자의 간호계획 수립은 RN의 역할이다.','IV push 항암제는 RN(그것도 교육받은 RN)의 영역이다.'],
+  k:'LPN = 안정 환자의 경구 투약·드레싱 가능. 초기 평가·간호계획·IV push는 RN.'},
+ {c:'priority',q:'A nurse is caring for four clients. Based on Maslow\u2019s hierarchy, which need takes priority?',o:['A client who feels lonely and wants visitors','A client with an oxygen saturation of 88%','A client who wants to discuss self-esteem issues','A client requesting a chaplain visit'],a:[1],
+  x:['외로움은 사랑·소속의 욕구로, 생리적 욕구보다 아래 단계다. 산소가 먼저다.','산소포화도 88%는 생리적 욕구(호흡)의 문제다. 매슬로우에서 생리적 욕구가 모든 욕구의 출발점이라 최우선이다.','자존감 상담은 존중의 욕구로 생리적 문제 해결 뒤의 일이다.','영적 지지는 의미 있는 욕구지만 호흡 문제가 있는 환자보다 먼저 처리할 일은 아니다.'],
+  k:'매슬로우 = 생리적 욕구(산소·음식·수면)가 사랑·존중·자아실현보다 항상 먼저.'},
+ {c:'priority',q:'The charge nurse is making assignments. The most experienced nurse should be assigned to:',o:['A stable client awaiting discharge','A client with a new tracheostomy who has frequent secretions','A client receiving routine wound care','A client who needs a bed bath'],a:[1],
+  x:['퇴원 대기 중인 안정 환자는 경험이 적은 간호사도 맡을 수 있다.','새 기관절개관은 분비물이 잦고 기도 문제가 생길 수 있는 가장 불안정한 환자다. 가장 숙련된 간호사를 배정하는 것이 원칙이다.','정기적인 드레싱 교환은 예측 가능한 일상 업무다.','목욕 보조는 UAP에게 위임할 수도 있는 업무다.'],
+  k:'배정 원칙 = 가장 불안정한 환자에게 가장 숙련된 간호사.'},
+ {c:'priority',q:'A nurse receives four new orders. Which should be carried out first?',o:['Administer a scheduled vitamin to a stable client','Obtain a stat ECG for a client reporting crushing chest pain','Document the morning assessment','Change bed linens for a client going home tomorrow'],a:[1],
+  x:['정기 비타민 투여는 시간 여유가 있는 일상 업무다.','짓누르는 흉통은 심근경색 가능성이 있어 분 단위로 다툰다. Stat ECG를 즉시 시행해 진단과 치료를 앞당기는 것이 최우선이다.','기록은 중요하지만 응급 검사보다 먼저 할 일은 아니다. 처치 후 기록한다.','내일 퇴원하는 환자의 시트 교환은 가장 뒤로 미룰 수 있는 일이다.'],
+  k:'Stat(즉시) 지시와 흉통은 모든 일상 업무보다 먼저. 시간 = 심근.'},
+ {c:'mat',q:'The fetal heart rate monitor shows late decelerations. The nurse\u2019s priority actions include: (SATA)',o:['Reposition the client to the left side','Increase the oxytocin infusion','Discontinue the oxytocin infusion','Administer oxygen by mask','Notify the provider'],a:[0,2,3,4],sata:true,
+  x:['왼쪽 측위로 눕히면 대정맥 압박이 풀려 자궁·태반 혈류가 좋아진다. 후기 하강의 기본 조치다.','Oxytocin은 자궁수축을 강하게 해 태반 혈류를 더 줄인다. 후기 하강에서는 증량이 아니라 중단이 맞다.','자궁수축제를 중단해 자궁이 쉬게 하면 태반으로 가는 혈류가 회복된다.','마스크 산소는 모체 혈중 산소를 올려 태아에게 가는 산소를 늘린다.','후기 하강은 태반 기능 부전의 신호로 의료진에게 즉시 알려야 한다.'],
+  k:'Late deceleration = 태반 문제. 왼쪽으로 · 옥시토신 중단 · 산소 · 보고.'},
+ {c:'mat',q:'A client with preeclampsia receiving magnesium sulfate has a respiratory rate of 10/min and absent deep tendon reflexes. The nurse should:',o:['Continue the infusion and document','Stop the infusion and prepare calcium gluconate','Increase the infusion rate','Give a bolus of IV fluids rapidly'],a:[1],
+  x:['호흡수 10회와 반사 소실은 독성이 진행 중이라는 신호다. 계속 주입하면 호흡 정지까지 간다.','마그네슘 독성의 전형적 조합은 호흡 억제 + 심부건반사 소실이다. 주입을 즉시 중단하고 해독제 calcium gluconate를 준비하며 의료진에게 알린다.','독성 징후가 있는데 속도를 올리는 것은 치명적이다.','급속 수액 투여는 이 상황의 치료가 아니며 폐부종 위험만 높인다.'],
+  k:'MgSO4 독성 = 호흡 억제 + 반사 소실. 중단 + 해독제 calcium gluconate.'},
+ {c:'mat',q:'One hour after delivery, the nurse finds the client\u2019s fundus boggy (soft) with heavy vaginal bleeding. The first action is to:',o:['Notify the provider and leave the room to get supplies','Massage the fundus until it becomes firm','Encourage the client to ambulate','Document the finding and reassess in 30 minutes'],a:[1],
+  x:['보고는 필요하지만 자리를 비우는 동안 출혈이 계속된다. 현장에서 할 수 있는 조치가 먼저다.','물렁한(boggy) 자궁저는 자궁무력증 — 산후 출혈의 가장 흔한 원인이다. 단단해질 때까지 자궁저를 마사지하는 것이 즉각적인 1순위 조치다.','대량 출혈 중인 환자를 걷게 하면 실신·낙상 위험이 있고 출혈도 멈추지 않는다.','활동성 출혈을 30분 뒤에 다시 보겠다는 것은 방치다. 즉시 개입해야 한다.'],
+  k:'산후 출혈 + 물렁한 자궁 = 자궁저 마사지 먼저. 방광이 찼는지도 함께 확인.'},
+ {c:'mat',q:'A client\u2019s last menstrual period (LMP) began June 10. Using Naegele\u2019s rule, the estimated due date is:',o:['March 3','March 17','September 17','April 10'],a:[1],
+  x:['3월 3일은 7일을 더하기 전 날짜다. 계산의 마지막 단계를 빠뜨렸다.','Naegele 법칙: LMP 6월 10일에서 3개월을 빼면 3월 10일, 7일을 더하면 3월 17일, 1년을 더한다. 정답은 3월 17일이다.','9월 17일은 3개월을 빼는 대신 더한 계산이다.','4월 10일은 7일을 더하지 않은 날짜다.'],
+  k:'예정일 = LMP − 3개월 + 7일 + 1년. 세 단계를 전부 적용한다.'},
+ {c:'mat',q:'During labor, the normal fetal heart rate range is:',o:['80–100 bpm','110–160 bpm','160–200 bpm','60–100 bpm'],a:[1],
+  x:['80–100은 태아에게 서맥(bradycardia) 범위로 비정상이다.','태아 심박수 정상 범위는 110–160 bpm이다. 성인 심박수보다 빠르게 뛴다.','160–200은 태아 빈맥 범위로 발열·감염 등을 의심한다.','60–100은 성인 안정 시 심박수다. 태아 수치와 혼동하면 오답이다.'],
+  k:'태아 심박 = 110–160. 성인 수치(60–100)와 나란히 외워서 구분한다.'},
+ {c:'peds',q:'A client with epiglottitis is drooling and sitting in a tripod position. The nurse should avoid:',o:['Keeping the child calm with a parent present','Examining the throat with a tongue depressor','Preparing for possible intubation','Monitoring oxygen saturation'],a:[1],
+  x:['부모와 함께 아이를 안정시키는 것은 기도 자극을 줄이는 좋은 조치다. 피할 일이 아니다.','후두개염은 후두개가 부어 기도가 좁아진 상태다. 혀억압자로 목을 들여다보면 후두경련으로 기도가 완전히 막힐 수 있어 절대 금기다.','기도 폐쇄에 대비해 삽관 준비를 하는 것은 적절한 조치다.','산소포화도 모니터링은 호흡 상태를 보는 기본 조치다.'],
+  k:'후두개염 = 침 흘림 + tripod 자세. 목 안을 들여다보지 않는다 — 기도가 막힌다.'},
+ {c:'peds',q:'At a 6-month well-child visit, which finding is expected?',o:['The child walks independently','Birth weight has tripled','The child sits with support and birth weight has doubled','The child speaks in short sentences'],a:[2],
+  x:['혼자 걷는 것은 12개월 전후의 발달이다.','출생 체중 3배는 12개월의 지표다.','6개월의 표준은 지지하면 앉기(sits with support)와 출생 체중 2배, 이유식 시작이다.','짧은 문장으로 말하는 것은 2세 이후의 발달이다.'],
+  k:'6개월 = 앉기 + 체중 2배. 12개월 = 걷기 + 첫 단어 + 체중 3배.'},
+ {c:'peds',q:'A client on lithium has coarse tremors, diarrhea, and confusion. The nurse should:',o:['Give the next dose with food','Hold the dose and notify the provider — these are signs of lithium toxicity','Encourage the client to drink less water','Document as expected side effects'],a:[1],
+  x:['독성 징후가 있는데 다음 용량을 주는 것은 수치를 더 올려 위험하다.','거친 떨림(coarse tremor)·설사·혼란은 리튬 독성의 전형적 조합이다. 치료 범위가 0.6–1.2로 좁은 약이라, 용량을 보류하고 즉시 의료진에게 알려야 한다.','수분을 줄이면 탈수로 리튬 배설이 더 안 돼 독성이 심해진다.','미세한 떨림은 흔하지만 거친 떨림 + 설사 + 혼란은 "기대되는 부작용"이 아니라 독성이다.'],
+  k:'리튬 독성 = 거친 떨림 · 설사 · 혼란. 보류 + 보고가 정답 패턴.'},
+ {c:'peds',q:'A suicidal client tells the nurse, "I just can\u2019t go on." The nurse\u2019s best response is:',o:['"You shouldn\u2019t think that way."','"Have you thought about how you would harm yourself?"','"Everything will be fine, don\u2019t worry."','Change the subject to something cheerful'],a:[1],
+  x:['"그런 생각 하면 안 된다"는 훈계는 환자의 입을 닫게 하고 위험을 숨기게 한다.','자살 계획·수단을 직접 묻는 것은 자살을 부추기지 않으며, 위험도를 평가하는 핵심 질문이다. 계획이 구체적일수록 위험이 높다.','"다 잘될 거예요"는 근거 없는 거짓 안심(false reassurance)으로 치료적이지 않다.','주제를 바꾸는 것은 회피다. 환자의 고통을 다루지 못한다.'],
+  k:'자살 위험 평가는 직접 묻는 것이 원칙. 훈계·거짓 안심·주제 전환은 전부 오답.'},
+ {c:'peds',q:'A client with schizophrenia says, "The voices are telling me I\u2019m bad." The nurse\u2019s most therapeutic response is:',o:['"There are no voices; it\u2019s just your illness."','"I don\u2019t hear the voices, but I believe they are real for you. What are they saying?"','"Try to ignore them and watch TV."','"Why do you think you hear voices?"'],a:[1],
+  x:['환청을 부정하면 환자는 이해받지 못한다고 느껴 신뢰가 깨진다. 환자에게 환청은 실제로 들리는 경험이다.','간호사가 듣지 못한다는 현실을 제시하면서도 환자의 경험을 인정하고 내용을 탐색하는 것이 치료적 반응이다. 환청의 내용(명령성인지)은 안전 평가에도 필요하다.','무시하고 TV를 보라는 것은 회피를 권하는 것으로 치료적이지 않다.','"왜?"로 시작하는 질문은 환자를 방어적으로 만들어 치료적 의사소통에서 피한다.'],
+  k:'환각 대응 = 부정도 동조도 아닌, 경험 인정 + 현실 제시. "왜?"는 금지.'},
+ {c:'peds',q:'A crying client says, "I feel so worthless since I lost my job." The most therapeutic response is:',o:['"You are not worthless at all."','"Tell me more about what has been happening since you lost your job."','"Lots of people lose jobs; you\u2019ll find another."','"Why do you feel worthless?"'],a:[1],
+  x:['"무가치하지 않아요"는 환자의 감정을 부정하는 거짓 안심이다.','개방형 질문으로 실직 후 상황을 더 이야기하게 하면 감정을 탐색하고 지지할 수 있다. 치료적 의사소통의 기본형이다.','"다들 그래요"는 환자의 고통을 일반화해 가볍게 만드는 비치료적 반응이다.','"왜 그렇게 느끼세요?"는 심문처럼 들려 환자를 위축시킨다.'],
+  k:'치료적 의사소통 = 개방형 질문으로 더 말하게 하기. 거짓 안심·일반화·"왜?"는 오답.'},
  // ===== 2차 추가 31문항 (nclex-questions-2.md) =====
  // 약물 계산 5
- {c:'calc',q:'The provider orders amoxicillin 250 mg PO. The pharmacy supplies a suspension of 125 mg per 5 mL. How many milliliters should the nurse administer?',o:['5 mL','7.5 mL','10 mL','12.5 mL'],a:[2],e:'250 ÷ 125 × 5 = 10 mL. 계산 문제는 원하는 양 ÷ 가진 양 × 부피 공식을 그대로 쓴다.'},
- {c:'calc',q:'A client is to receive 1,000 mL of IV fluid over 8 hours. The tubing has a drop factor of 15 gtt/mL. What is the flow rate in drops per minute?',o:['21 gtt/min','31 gtt/min','42 gtt/min','125 gtt/min'],a:[1],e:'(1,000 mL × 15) ÷ (8 × 60분) = 15,000 ÷ 480 = 31.25 → 31 gtt/min. 방울 수는 반올림한다.'},
- {c:'calc',q:'A child weighs 20 kg. The order reads acetaminophen 15 mg/kg/dose PO. How many milligrams should the nurse administer per dose?',o:['150 mg','200 mg','250 mg','300 mg'],a:[3],e:'20 kg × 15 mg/kg = 300 mg. 소아 용량은 체중 곱셈이 기본.'},
- {c:'calc',q:'The provider orders heparin 750 units subcutaneously. The vial is labeled 1,000 units/mL. How many milliliters should the nurse draw up?',o:['0.5 mL','0.75 mL','1.25 mL','7.5 mL'],a:[1],e:'750 ÷ 1,000 = 0.75 mL. 단위(units) 약물은 소수점 실수가 잦으니 한 번 더 확인.'},
- {c:'calc',q:'The provider orders metformin 0.5 g PO. Available tablets are 250 mg. How many tablets should the nurse administer?',o:['1 tablet','1.5 tablets','2 tablets','4 tablets'],a:[2],e:'0.5 g = 500 mg. 500 ÷ 250 = 2정. g와 mg 단위 변환이 첫 단계.'},
+ {c:'calc',q:'The provider orders amoxicillin 250 mg PO. The pharmacy supplies a suspension of 125 mg per 5 mL. How many milliliters should the nurse administer?',o:['5 mL','7.5 mL','10 mL','12.5 mL'],a:[2],
+  x:['5 mL는 125 mg 분량이다. 처방 250 mg의 절반밖에 안 된다.','7.5 mL는 187.5 mg이다. 처방량에 못 미친다.','(원하는 양 250 ÷ 가진 양 125) × 부피 5 mL = 10 mL가 정답이다.','12.5 mL는 312.5 mg으로 과량이다.'],
+  k:'용량 계산 = (원하는 양 ÷ 가진 양) × 부피. 단위를 먼저 맞춘다.'},
+ {c:'calc',q:'A client is to receive 1,000 mL of IV fluid over 8 hours. The tubing has a drop factor of 15 gtt/mL. What is the flow rate in drops per minute?',o:['21 gtt/min','31 gtt/min','42 gtt/min','125 gtt/min'],a:[1],
+  x:['21 gtt/min은 drop factor를 10으로 잘못 넣은 계산이다.','(총량 1,000 mL × drop factor 15) ÷ 총시간 480분 = 31.25 → 방울 수는 소수일 수 없어 31 gtt/min이다.','42 gtt/min은 시간을 6시간으로 잘못 계산한 값이다.','125는 시간당 mL(125 mL/hr)다. 방울 수와 혼동하면 안 된다.'],
+  k:'gtt/min = (총 mL × drop factor) ÷ 총 분. 결과는 반올림한다.'},
+ {c:'calc',q:'A child weighs 20 kg. The order reads acetaminophen 15 mg/kg/dose PO. How many milligrams should the nurse administer per dose?',o:['150 mg','200 mg','250 mg','300 mg'],a:[3],
+  x:['150 mg은 10 kg 아이의 용량이다.','200 mg은 계산이 어긋난 값이다. 체중 × kg당 용량을 그대로 곱한다.','250 mg도 처방 계산과 맞지 않는다.','20 kg × 15 mg/kg = 300 mg이 1회 용량이다. 소아 용량은 체중 기준 계산이 기본이다.'],
+  k:'소아 용량 = 체중(kg) × kg당 처방량. 단위 확인이 첫 단계.'},
+ {c:'calc',q:'The provider orders heparin 750 units subcutaneously. The vial is labeled 1,000 units/mL. How many milliliters should the nurse draw up?',o:['0.5 mL','0.75 mL','1.25 mL','7.5 mL'],a:[1],
+  x:['0.5 mL는 500 units밖에 안 돼 처방에 못 미친다.','750 ÷ 1,000 units/mL = 0.75 mL가 정답이다.','1.25 mL는 1,250 units로 과량이다.','7.5 mL는 소수점을 열 배 틀린 치명적 오류다. 단위 약물은 소수점을 두 번 확인한다.'],
+  k:'Units 약물 = 처방 units ÷ 농도(units/mL). 소수점 실수가 가장 흔한 사고.'},
+ {c:'calc',q:'The provider orders metformin 0.5 g PO. Available tablets are 250 mg. How many tablets should the nurse administer?',o:['1 tablet','1.5 tablets','2 tablets','4 tablets'],a:[2],
+  x:['1정은 250 mg으로 처방 500 mg의 절반이다.','1.5정은 375 mg으로 처방량에 못 미친다.','0.5 g = 500 mg으로 단위를 먼저 바꾸고, 500 ÷ 250 mg = 2정이 정답이다.','4정은 1,000 mg으로 두 배 과량이다.'],
+  k:'계산의 첫 단계는 단위 변환. g → mg는 ×1,000.'},
  // 질환별 핵심 8
- {c:'disease',q:'A client with heart failure reports sleeping on three pillows and wakes up short of breath with a frothy, pink-tinged cough. These findings most strongly suggest:',o:['Right-sided heart failure','Left-sided heart failure','Cor pulmonale','Pericarditis'],a:[1],e:'기좌호흡(베개 높이)과 분홍 거품 객담은 좌심부전 — 폐에 물이 차는 쪽이다. 우심부전은 다리 부종·경정맥 확장.'},
- {c:'disease',q:'A client arrives with crushing chest pain radiating to the left arm. Which laboratory result confirms myocardial infarction?',o:['Elevated WBC count','Elevated troponin','Low hemoglobin','Elevated BUN'],a:[1],e:'troponin은 심근 손상의 확증 지표. 흉통 환자의 핵심 검사.'},
- {c:'disease',q:'The nurse teaches a client with COPD to breathe out slowly through lips held as if whistling. The purpose of pursed-lip breathing is to:',o:['Increase the respiratory rate','Keep airways open longer and reduce air trapping','Strengthen the diaphragm','Decrease oxygen needs during sleep'],a:[1],e:'입술 오므린 호흡은 기도에 양압을 만들어 호기 시 기도가 닫히는 걸 막고 갇힌 공기를 빼낸다.'},
- {c:'disease',q:'A client with type 1 diabetes is admitted with deep, rapid respirations, a fruity breath odor, and blood glucose of 480 mg/dL. The nurse should expect:',o:['Hypoglycemia protocol','Diabetic ketoacidosis; IV fluids and insulin will be prescribed','A reaction to oral hypoglycemics','Insulin shock'],a:[1],e:'Kussmaul 호흡 + 과일 냄새 + 고혈당 = DKA. 치료는 수액과 인슐린, 칼륨 변화 관찰.'},
- {c:'disease',q:'A client suddenly develops facial drooping and right-arm weakness. What is the nurse\u2019s priority action?',o:['Give the client a sip of water to test swallowing','Determine the exact time the symptoms began and activate the stroke team','Place the client flat and elevate the legs','Start an oral glucose tablet'],a:[1],e:'뇌졸중은 시간이 생명. 증상 시작 시간이 tPA 가능 여부를 결정한다. 물 삼키기 검사는 흡인 위험이라 금기.'},
- {c:'disease',q:'Fifteen minutes after a blood transfusion begins, the client reports chills and has a temperature of 101.2°F (38.4°C). What is the nurse\u2019s first action?',o:['Slow the transfusion and give acetaminophen','Stop the transfusion and keep the IV line open with normal saline','Finish the unit quickly so the blood is not wasted','Cover the client with warm blankets and continue'],a:[1],e:'수혈 반응의 1순위는 즉시 중단. 식염수로 라인을 유지하고 보고, 남은 혈액은 혈액은행으로 보낸다.'},
- {c:'disease',q:'A client with a chest tube has continuous bubbling in the water-seal chamber. The nurse should:',o:['Document this as an expected finding','Clamp the chest tube immediately','Check the system for an air leak and notify the provider','Increase the suction level'],a:[2],e:'물밀봉 방의 연속 기포는 공기 누출 신호. 호흡에 따라 오르내리는 tidaling은 정상. 함부로 잠그면(clamp) 긴장성 기흉 위험.'},
- {c:'disease',q:'On the first postoperative day, a client is reluctant to cough and has a temperature of 99.8°F (37.7°C). Which action best prevents atelectasis?',o:['Restricting oral fluids','Encouraging use of the incentive spirometer and early ambulation','Keeping the client in a supine position','Administering a cough suppressant'],a:[1],e:'수술 후 무기폐 예방은 심호흡·기침·조기 보행. 눕혀만 두면 악화된다.'},
+ {c:'disease',q:'A client with heart failure reports sleeping on three pillows and wakes up short of breath with a frothy, pink-tinged cough. These findings most strongly suggest:',o:['Right-sided heart failure','Left-sided heart failure','Cor pulmonale','Pericarditis'],a:[1],
+  x:['우심부전은 전신 순환이 정체돼 다리 부종·경정맥 확장·체중 증가로 나타난다. 베개 높이는 우심부전의 신호가 아니다.','누우면 숨이 차서 베개를 높이고(기좌호흡), 자다 숨차서 깨고, 분홍 거품 가래가 나오는 것은 폐에 물이 차는 좌심부전의 전형이다.','Cor pulmonale은 폐질환 때문에 생기는 우심부전이다. 분홍 거품 객담과는 연결되지 않는다.','심낭염은 체위와 관련된 흉통이 특징이다. 기좌호흡·거품 객담의 조합과는 다르다.'],
+  k:'좌심부전 = 폐 증상(기좌호흡·분홍 거품 가래), 우심부전 = 몸 증상(부종·경정맥 확장).'},
+ {c:'disease',q:'A client arrives with crushing chest pain radiating to the left arm. Which laboratory result confirms myocardial infarction?',o:['Elevated WBC count','Elevated troponin','Low hemoglobin','Elevated BUN'],a:[1],
+  x:['WBC 상승은 감염·염증에서도 나타나는 비특이적 소견이다.','Troponin은 심근세포가 손상될 때 혈액으로 나오는 단백질로, 심근경색의 확증 지표다.','헤모글로빈 저하는 빈혈의 지표로 심근경색과 직접 관련이 없다.','BUN 상승은 신장 기능·탈수를 반영한다.'],
+  k:'심근경색 확증 = troponin. 흉통 환자 검사의 중심.'},
+ {c:'disease',q:'The nurse teaches a client with COPD to breathe out slowly through lips held as if whistling. The purpose of pursed-lip breathing is to:',o:['Increase the respiratory rate','Keep airways open longer and reduce air trapping','Strengthen the diaphragm','Decrease oxygen needs during sleep'],a:[1],
+  x:['목적은 호흡수를 올리는 게 아니라 호기를 길게 늘이는 것이다. 오히려 호흡은 느려진다.','입술을 오므리고 천천히 내쉬면 기도 안에 양압이 유지돼 호기 중 기도가 일찍 닫히는 것을 막고, 갇힌 공기(air trapping)를 빼내 가스교환이 좋아진다.','횡격막 강화 훈련은 별도의 호흡 운동이다.','수면 중 산소 요구량과는 관련 없는 기술이다.'],
+  k:'Pursed-lip 호흡 = 호기 시 기도를 열어둬 갇힌 공기를 빼내는 COPD 핵심 기술.'},
+ {c:'disease',q:'A client with type 1 diabetes is admitted with deep, rapid respirations, a fruity breath odor, and blood glucose of 480 mg/dL. The nurse should expect:',o:['Hypoglycemia protocol','Diabetic ketoacidosis; IV fluids and insulin will be prescribed','A reaction to oral hypoglycemics','Insulin shock'],a:[1],
+  x:['혈당 480은 고혈당이다. 저혈당 프로토콜(당분 투여)은 정반대다.','깊고 빠른 Kussmaul 호흡 + 과일(아세톤) 냄새 + 고혈당은 DKA의 전형이다. 치료는 IV 수액으로 탈수를 교정하고 Regular 인슐린을 주입하며, 칼륨 변화를 관찰하는 것이다.','경구 혈당강하제 반응은 1형 당뇨의 케톤산증과 관련이 없다.','인슐린 쇼크는 저혈당 상태를 가리키는 옛 용어로, 이 환자의 상태와 반대다.'],
+  k:'DKA = 고혈당 + Kussmaul 호흡 + 과일 냄새. 치료는 수액 → 인슐린, 칼륨 관찰.'},
+ {c:'disease',q:'A client suddenly develops facial drooping and right-arm weakness. What is the nurse\u2019s priority action?',o:['Give the client a sip of water to test swallowing','Determine the exact time the symptoms began and activate the stroke team','Place the client flat and elevate the legs','Start an oral glucose tablet'],a:[1],
+  x:['뇌졸중 의심 환자에게 입으로 물을 마시게 하면 흡인 위험이 있다. 연하 평가는 전문 평가 후의 일이다.','혈전용해제(tPA)는 증상 시작 후 3~4.5시간 안에만 쓸 수 있다. 마지막으로 정상이었던 시각(last known well)을 확인하고 뇌졸중 팀을 활성화하는 것이 모든 것에 앞선다.','다리를 올리는 체위는 뇌졸중 초기 대응이 아니며 뇌압 관리와도 맞지 않는다.','경구 포도당은 흡인 위험이 있고, 혈당 확인은 채혈로 한다. 시간 확인보다 앞설 수 없다.'],
+  k:'뇌졸중 = 시작 시간(last known well)부터 확인. tPA는 시간 싸움이다.'},
+ {c:'disease',q:'Fifteen minutes after a blood transfusion begins, the client reports chills and has a temperature of 101.2°F (38.4°C). What is the nurse\u2019s first action?',o:['Slow the transfusion and give acetaminophen','Stop the transfusion and keep the IV line open with normal saline','Finish the unit quickly so the blood is not wasted','Cover the client with warm blankets and continue'],a:[1],
+  x:['속도를 줄여도 문제 혈액이 계속 들어가 반응이 진행된다. 반응이 의심되면 줄이는 게 아니라 멈춘다.','수혈 시작 직후의 오한·발열은 수혈 반응의 신호다. 즉시 수혈을 중단하고, 새 튜빙으로 생리식염수를 연결해 라인을 유지한 뒤 보고하고, 남은 혈액은 혈액은행으로 반송한다.','해열제로 열만 가리고 수혈을 계속하면 용혈 반응이 진행될 수 있다.','반응이 의심되는 혈액을 아까워서 끝까지 넣는 것은 가장 위험한 선택이다.'],
+  k:'수혈 반응 = 즉시 중단이 1순위. 식염수로 라인 유지 + 보고 + 혈액 반송.'},
+ {c:'disease',q:'A client with a chest tube has continuous bubbling in the water-seal chamber. The nurse should:',o:['Document this as an expected finding','Clamp the chest tube immediately','Check the system for an air leak and notify the provider','Increase the suction level'],a:[2],
+  x:['물밀봉 방에서 쉬지 않고 계속 오르는 기포는 정상 소견이 아니다.','흉관을 함부로 잠그면 공기가 빠져나가지 못해 긴장성 기흉이 생길 수 있다. 클램핑은 원칙적으로 하지 않는다.','호흡에 따라 물기둥이 오르내리는 tidaling은 정상이지만, 연속 기포(continuous bubbling)는 시스템 어딘가에서 공기가 새는 신호다. 연결 부위를 확인하고 의료진에게 알린다.','흡인압을 올리는 것은 누출의 해결책이 아니며 상태를 악화시킬 수 있다.'],
+  k:'흉관 물밀봉 = tidaling은 정상, 연속 기포는 누출. 함부로 잠그지 않는다.'},
+ {c:'disease',q:'On the first postoperative day, a client is reluctant to cough and has a temperature of 99.8°F (37.7°C). Which action best prevents atelectasis?',o:['Restricting oral fluids','Encouraging use of the incentive spirometer and early ambulation','Keeping the client in a supine position','Administering a cough suppressant'],a:[1],
+  x:['수분을 제한하면 분비물이 끈적해져 오히려 배출이 어려워진다.','수술 후 무기폐는 마취와 얕은 호흡으로 폐포가 쪼그라들어 생긴다. Incentive spirometer로 심호흡을 연습하고 일찍 걷는 것이 예방과 치료의 핵심이다.','앙와위로 눕혀만 두면 폐 확장이 더 안 돼 무기폐가 악화된다.','기침 억제제는 분비물을 고이게 해 무기폐와 폐렴을 부른다.'],
+  k:'수술 후 무기폐 예방 = 심호흡 · 기침 · 조기 보행. 눕혀두면 악화된다.'},
  // 우선순위·위임 5
- {c:'priority',q:'Which client should the RN assess personally rather than assign to the LPN?',o:['A client receiving a blood transfusion who needs vital signs monitored','A stable client who needs a dressing change','A client ready for discharge teaching about diet','A client who needs routine oral medications'],a:[0],e:'수혈 중인 환자는 반응 평가가 RN의 몫. 안정된 드레싱·투약·일상 업무는 위임 가능하다.'},
- {c:'priority',q:'Which tasks can the RN delegate to unlicensed assistive personnel (UAP)? (SATA — select all that apply)',o:['Measuring vital signs on a stable client','Ambulating a stable postoperative client','Assessing a client\u2019s lung sounds','Feeding a client who has no swallowing difficulty','Teaching a client how to inject insulin'],a:[0,1,3],sata:true,e:'위임 가능한 건 일상적·반복적 업무. 평가(assessment)와 교육(teaching)은 RN만 한다 — "평가·교육·판단"은 위임 금지 3종 세트.'},
- {c:'priority',q:'The nurse receives four postoperative clients. Which client should be assessed first?',o:['A client reporting pain of 6 out of 10 at the incision site','A client with oxygen saturation of 89% who is restless','A client who has not voided in 6 hours after surgery','A client asking for ice chips'],a:[1],e:'산소포화도 89% + 안절부절은 저산소증 — ABC에서 기도·호흡이 항상 먼저.'},
- {c:'priority',q:'A client has a do-not-resuscitate (DNR) order. During a code situation, the client\u2019s family insists "do everything." The nurse should:',o:['Begin CPR because the family requests it','Honor the DNR order documented in the chart','Ask the family to leave the unit','Call the ethics committee before deciding'],a:[1],e:'문서화된 DNR(사전의료지시)이 기준이다. 가족의 그 순간의 요구가 환자의 문서화된 뜻을 뒤집지 못한다.'},
- {c:'priority',q:'A newly licensed nurse should be assigned to which client?',o:['A client with unstable angina','A client in diabetic ketoacidosis','A stable client with predictable care needs','A client being admitted from the emergency department'],a:[2],e:'신규 간호사는 안정되고 예측 가능한 환자부터. 불안정·신규 입원은 경험자에게.'},
+ {c:'priority',q:'Which client should the RN assess personally rather than assign to the LPN?',o:['A client receiving a blood transfusion who needs vital signs monitored','A stable client who needs a dressing change','A client ready for discharge teaching about diet','A client who needs routine oral medications'],a:[0],
+  x:['수혈은 반응 관찰과 평가가 핵심인 치료라, 진행 중 활력징후 확인과 반응 평가는 RN이 직접 맡아야 한다.','안정 환자의 드레싱 교환은 LPN에게 배정할 수 있는 업무다.','퇴원 식이 교육도 RN의 업무이지만 시간을 조정할 수 있는 일이다. 수혈 반응 평가는 미룰 수 없어 RN 직접 담당의 대표 사례다.','정기 경구 투약은 안정 환자에게 LPN이 수행할 수 있는 업무다.'],
+  k:'수혈 중 환자 = 반응 평가 때문에 RN 직접 담당. 드레싱·경구 투약은 LPN 가능.'},
+ {c:'priority',q:'Which tasks can the RN delegate to unlicensed assistive personnel (UAP)? (SATA — select all that apply)',o:['Measuring vital signs on a stable client','Ambulating a stable postoperative client','Assessing a client\u2019s lung sounds','Feeding a client who has no swallowing difficulty','Teaching a client how to inject insulin'],a:[0,1,3],sata:true,
+  x:['안정 환자의 활력징후 측정은 반복적 일상 업무라 UAP에게 위임할 수 있다. 이상 수치를 해석하고 대응하는 것은 RN이다.','안정된 수술 후 환자의 보행 보조는 위임 가능한 업무다.','폐음 청진은 assessment(평가)라 위임할 수 없다.','삼킴에 문제가 없는 환자의 식사 보조는 위임할 수 있다. 연하곤란이 있으면 이야기가 달라진다.','인슐린 주사 교육은 teaching이라 RN만 할 수 있다.'],
+  k:'UAP 위임 가능 = 활력징후 · 보행 · 식사 보조 같은 일상 업무. 평가·교육은 금지.'},
+ {c:'priority',q:'The nurse receives four postoperative clients. Which client should be assessed first?',o:['A client reporting pain of 6 out of 10 at the incision site','A client with oxygen saturation of 89% who is restless','A client who has not voided in 6 hours after surgery','A client asking for ice chips'],a:[1],
+  x:['절개 부위 통증 6/10은 수술 후 흔하고 진통제 계획으로 다룰 수 있다. 생명 위협은 아니다.','산소포화도 89%에 안절부절못하는 것은 저산소증의 신호다. ABC에서 호흡 문제가 항상 최우선 평가 대상이다.','수술 후 6시간 무뇨는 확인이 필요하지만 호흡 문제보다 먼저는 아니다. 방광 스캔 등으로 이어서 평가한다.','얼음 요청은 금식 여부에 따라 응하면 되는 일상적 요구다.'],
+  k:'수술 후 우선순위도 ABC. SpO2 89% + 안절부절 = 저산소증부터 본다.'},
+ {c:'priority',q:'A client has a do-not-resuscitate (DNR) order. During a code situation, the client\u2019s family insists "do everything." The nurse should:',o:['Begin CPR because the family requests it','Honor the DNR order documented in the chart','Ask the family to leave the unit','Call the ethics committee before deciding'],a:[1],
+  x:['문서화된 DNR이 있는데 가족의 요구만으로 CPR을 시작하면 환자의 자기결정권을 침해한다.','차트에 문서화된 DNR(심폐소생술 거부) 지시는 환자 본인의 뜻을 담은 법적·윤리적 기준이다. 가족이 현장에서 번복을 요구해도 문서화된 지시를 따른다.','가족을 내보내는 것은 지지적이지도 않고 문제 해결도 아니다. 설명과 지지가 필요하다.','윤리위원회는 분쟁이 지속될 때의 자원이지, 명확한 DNR 지시가 있는 상황에서 결정을 미루는 절차가 아니다.'],
+  k:'DNR은 문서가 기준. 가족의 순간의 요구가 환자의 문서화된 뜻을 뒤집지 못한다.'},
+ {c:'priority',q:'A newly licensed nurse should be assigned to which client?',o:['A client with unstable angina','A client in diabetic ketoacidosis','A stable client with predictable care needs','A client being admitted from the emergency department'],a:[2],
+  x:['불안정 협심증은 상태가 급변할 수 있어 경험 있는 간호사가 맡는다.','DKA는 수액·인슐린·전해질 관리가 복잡한 급성 상태로 신규 간호사에게 부적절하다.','신규 간호사는 안정되고 예측 가능한(stable & predictable) 환자를 맡아 기본 업무를 익히는 것이 원칙이다.','응급실에서 막 입원한 환자는 평가가 끝나지 않은 상태라 경험자가 맡는다.'],
+  k:'신규 간호사 배정 = 안정 + 예측 가능. 불안정·신규 입원은 경험자에게.'},
  // 약물 5
- {c:'pharm',q:'A nurse is about to administer insulin lispro at 07:00, but the client\u2019s breakfast tray will not arrive until 07:45. The safest action is to:',o:['Give the insulin now and document the delay','Hold the insulin until the meal tray is at the bedside','Give half the dose now and half later','Substitute regular insulin'],a:[1],e:'lispro는 15분 안에 작용한다. 밥 없이 맞으면 저혈당. 초속효성 인슐린은 식사가 준비된 뒤에.'},
- {c:'pharm',q:'During a vancomycin infusion, a client reports flushing and itching of the neck and face. The nurse should:',o:['Stop the infusion permanently and document an allergy','Slow the infusion rate and monitor the client','Speed up the infusion to finish sooner','Give an antihistamine and continue at the same rate'],a:[1],e:'Red man 증후군은 알레르기가 아니라 주입 속도와 관련된 반응 — 천천히 넣으면 대개 가라앉는다.'},
- {c:'pharm',q:'A client taking a monoamine oxidase inhibitor (MAOI) is choosing lunch. Which menu should the nurse question?',o:['Grilled chicken salad with fresh fruit','Turkey sandwich on white bread','Aged cheese, salami, and a glass of red wine','Baked fish with rice and green beans'],a:[2],e:'숙성 치즈·가공육·레드와인은 티라민 덩어리 — MAOI와 만나면 고혈압 위기.'},
- {c:'pharm',q:'A client taking furosemide reports leg cramps and weakness. Which laboratory value should the nurse check first?',o:['Sodium','Potassium','Calcium','Glucose'],a:[1],e:'furosemide는 칼륨을 소변으로 빼낸다. 다리 경련·무력감은 저칼륨혈증의 전형적 신호.'},
- {c:'pharm',q:'A client taking an SSRI is prescribed tramadol for pain and becomes agitated, febrile, and rigid. The nurse suspects:',o:['Neuroleptic malignant syndrome','Serotonin syndrome','Opioid withdrawal','An allergic reaction'],a:[1],e:'세로토닌 약물(SSRI + tramadol) 병용 → 고열·경직·초조 = 세로토닌 증후군. 약물을 중단하고 즉시 보고.'},
+ {c:'pharm',q:'A nurse is about to administer insulin lispro at 07:00, but the client\u2019s breakfast tray will not arrive until 07:45. The safest action is to:',o:['Give the insulin now and document the delay','Hold the insulin until the meal tray is at the bedside','Give half the dose now and half later','Substitute regular insulin'],a:[1],
+  x:['식사 없이 초속효성 인슐린을 맞으면 15분 안에 작용이 시작돼 저혈당이 온다. 기록으로 해결될 문제가 아니다.','Lispro는 작용 시작이 약 15분인 초속효성 인슐린이다. 식사 트레이가 침대 옆에 준비된 것을 확인한 뒤 투여하는 것이 안전 원칙이다.','용량을 반으로 나눠 주는 것은 임의 처방 변경이며 저혈당 위험도 남는다.','Regular 인슐린으로 임의 교체하는 것은 처방 변경이라 간호사가 단독으로 할 수 없다.'],
+  k:'초속효성 인슐린(lispro)은 밥이 눈앞에 있을 때. 식사 지연 = 투여 보류.'},
+ {c:'pharm',q:'During a vancomycin infusion, a client reports flushing and itching of the neck and face. The nurse should:',o:['Stop the infusion permanently and document an allergy','Slow the infusion rate and monitor the client','Speed up the infusion to finish sooner','Give an antihistamine and continue at the same rate'],a:[1],
+  x:['Red man 증후군은 IgE 알레르기가 아니라 주입 속도와 관련된 반응이다. 영구 중단하고 알레르기로 기록하면 필요한 항생제를 못 쓰게 된다.','목·얼굴의 홍조와 가려움은 vancomycin을 빨리 넣을 때 히스타민이 분비돼 생기는 Red man 증후군이다. 주입 속도를 늦추면 대개 가라앉으며, 증상을 관찰한다.','속도를 올리면 반응이 심해진다. 정반대다.','항히스타민제가 도움이 될 수 있지만 같은 속도로 계속 넣는 것이 문제다. 속도 조절이 먼저다.'],
+  k:'Red man 증후군 = 알레르기 아님, 속도 문제. 천천히 넣으면 가라앉는다.'},
+ {c:'pharm',q:'A client taking a monoamine oxidase inhibitor (MAOI) is choosing lunch. Which menu should the nurse question?',o:['Grilled chicken salad with fresh fruit','Turkey sandwich on white bread','Aged cheese, salami, and a glass of red wine','Baked fish with rice and green beans'],a:[2],
+  x:['닭가슴살 샐러드와 신선한 과일은 티라민이 거의 없어 문제없다.','신선한 칠면조 샌드위치는 티라민 함량이 낮아 허용 범위다. 숙성·발효된 것이 문제다.','숙성 치즈·살라미 같은 가공육·레드와인은 모두 티라민이 풍부하다. MAOI와 만나면 티라민이 분해되지 않아 고혈압 위기가 올 수 있어 지적해야 한다.','생선·밥·콩은 티라민이 낮아 안전한 메뉴다.'],
+  k:'MAOI + 티라민(숙성 치즈·와인·발효식품) = 고혈압 위기. 숙성된 것을 피한다.'},
+ {c:'pharm',q:'A client taking furosemide reports leg cramps and weakness. Which laboratory value should the nurse check first?',o:['Sodium','Potassium','Calcium','Glucose'],a:[1],
+  x:['나트륨도 이뇨제의 영향을 받지만, 다리 경련·무력감의 조합에서 먼저 확인할 것은 칼륨이다.','Furosemide는 루프 이뇨제로 소변으로 칼륨을 빼낸다. 다리 경련과 무력감은 저칼륨혈증의 전형적 근육 증상이라 K+를 먼저 확인한다.','칼슘 이상도 근육 증상을 만들 수 있지만 furosemide의 대표 전해질 부작용은 칼륨 소실이다.','혈당은 이 증상 조합과 직접 연결되지 않는다.'],
+  k:'Furosemide = 칼륨 소실. 경련·무력감이면 K+부터 확인.'},
+ {c:'pharm',q:'A client taking an SSRI is prescribed tramadol for pain and becomes agitated, febrile, and rigid. The nurse suspects:',o:['Neuroleptic malignant syndrome','Serotonin syndrome','Opioid withdrawal','An allergic reaction'],a:[1],
+  x:['신경이완제 악성증후군(NMS)은 항정신병약(도파민 차단제)에서 생긴다. 이 환자는 항정신병약을 쓰지 않았다.','SSRI에 tramadol 같은 세로토닌성 약물이 겹치면 세로토닌이 과잉돼 초조·고열·근육 경직이 오는 세로토닌 증후군이 발생한다. 원인 약물을 중단하고 즉시 보고한다.','아편유사제 금단은 동공 확대·하품·설사 등이 특징이고 고열·경직과는 다르다. Tramadol을 방금 투여한 상황과도 맞지 않는다.','알레르기 반응은 발진·두드러기·호흡곤란이 중심이다. 고열과 경직은 알레르기로 설명되지 않는다.'],
+  k:'SSRI + 세로토닌 약물(트라마돌 등) = 세로토닌 증후군. 고열 · 경직 · 초조가 신호.'},
  // 모성·소아·정신 4
- {c:'mat',q:'The nurse assesses a healthy newborn. Which finding is normal?',o:['Heart rate 90 beats per minute','Respiratory rate 45 breaths per minute','Temperature 96.5°F (35.8°C)','Blood glucose 30 mg/dL'],a:[1],e:'신생아 호흡 30–60이 정상. 심박은 120–160이 정상이라 90은 서맥, 체온·혈당도 낮으면 이상.'},
- {c:'mat',q:'On postpartum day 2, which fundal assessment is expected?',o:['Fundus is firm, at the level of the umbilicus, and boggy','Fundus is firm and about 1–2 cm below the umbilicus','Fundus is above the umbilicus and deviated to the right','Fundus cannot be located'],a:[1],e:'자궁바닥은 매일 약 1cm씩 내려간다. 2일째면 배꼽 아래 1–2cm, 단단해야 정상. 오른쪽으로 치우치면 방광 팽창 의심.'},
- {c:'peds',q:'Which behavior is expected of an 18-month-old toddler?',o:['Cooperative play with other children','Parallel play alongside other children','Riding a two-wheeled bicycle','Understanding abstract rules of games'],a:[1],e:'유아(toddler)의 놀이는 parallel play — 옆에서 각자 논다. 협동 놀이는 학령전기.'},
- {c:'peds',q:'A client with Alzheimer\u2019s disease keeps wandering toward the unit exit. The safest nursing action is to:',o:['Apply a vest restraint while the client is in bed','Redirect the client to a safe, supervised walking area','Keep the client\u2019s room door locked from the outside','Give a sedative so the client sleeps'],a:[1],e:'최소 제한 원칙. 배회는 안전한 공간에서 걷게 하고 방향을 돌리는 게 먼저. 억제대·진정은 마지막 수단.'},
+ {c:'mat',q:'The nurse assesses a healthy newborn. Which finding is normal?',o:['Heart rate 90 beats per minute','Respiratory rate 45 breaths per minute','Temperature 96.5°F (35.8°C)','Blood glucose 30 mg/dL'],a:[1],
+  x:['신생아 심박 정상은 120–160이다. 90은 서맥으로 비정상이다.','신생아 호흡수 정상은 30–60/분이다. 45는 정상 범위 안이다.','신생아 체온은 약 36.5–37.5°C가 정상이다. 35.8°C는 저체온이다.','신생아 혈당 30 mg/dL는 저혈당으로 즉각적인 조치가 필요하다.'],
+  k:'신생아 정상 = 심박 120–160 · 호흡 30–60. 성인 수치와 반대 방향으로 외운다.'},
+ {c:'mat',q:'On postpartum day 2, which fundal assessment is expected?',o:['Fundus is firm, at the level of the umbilicus, and boggy','Fundus is firm and about 1–2 cm below the umbilicus','Fundus is above the umbilicus and deviated to the right','Fundus cannot be located'],a:[1],
+  x:['"단단하면서 물렁하다"는 서로 모순되는 표현이고, 배꼽 높이에 그대로 있는 것도 2일째 소견이 아니다.','자궁저는 분만 후 매일 약 1 cm씩 내려간다. 2일째에는 배꼽 아래 1–2 cm에서 단단하게 만져지는 것이 정상이다.','배꼽 위로 올라가 있고 오른쪽으로 치우친 자궁저는 방광이 차서 자궁을 밀어 올린 소견으로, 소변을 보게 해야 한다.','2일째에 자궁저가 만져지지 않는 것은 비정상이다. 자궁은 골반 안에서 점차 내려가 약 10일째에 만져지지 않게 된다.'],
+  k:'자궁저 = 하루 1 cm 하강. 단단해야 정상, 치우치면 방광부터 확인.'},
+ {c:'peds',q:'Which behavior is expected of an 18-month-old toddler?',o:['Cooperative play with other children','Parallel play alongside other children','Riding a two-wheeled bicycle','Understanding abstract rules of games'],a:[1],
+  x:['협동 놀이(cooperative play)는 학령전기(4~5세)의 놀이다.','18개월 유아는 다른 아이 옆에서 각자 노는 parallel play(병행 놀이)가 발달 단계에 맞다. 아직 함께 노는 단계가 아니다.','두 발 자전거는 학령전기 후반~학령기의 대근육 발달이다.','추상적인 게임 규칙 이해는 학령기 이후의 인지 발달이다.'],
+  k:'유아(toddler) = parallel play. 협동 놀이는 학령전기.'},
+ {c:'peds',q:'A client with Alzheimer\u2019s disease keeps wandering toward the unit exit. The safest nursing action is to:',o:['Apply a vest restraint while the client is in bed','Redirect the client to a safe, supervised walking area','Keep the client\u2019s room door locked from the outside','Give a sedative so the client sleeps'],a:[1],
+  x:['조끼 억제대는 최소 제한 원칙에 어긋나고 낙상·부상 위험을 높인다. 배회 관리의 첫 선택이 아니다.','배회 욕구 자체를 막기보다 안전한 감독 공간에서 걷게 하고 방향을 돌리는(redirection) 것이 최소 제한 원칙에 맞는 가장 안전한 대응이다.','방문을 밖에서 잠그는 것은 화재 안전에도 어긋나는 제한적 조치다.','재우기 위한 진정은 낙상과 혼란을 악화시키는 화학적 억제에 해당한다.'],
+  k:'치매 배회 = 막지 말고 안전한 곳에서 걷게 + 방향 전환. 제한은 항상 마지막.'},
  // NGN 케이스 스터디 4 (심부전 케이스)
- {c:'ngn',cs:'hf',q:'Which findings are relevant cues that require follow-up? (SATA — select all that apply)',o:['Crackles in both lung bases','Weight gain of 3 kg in 3 days','Sleeping on three pillows (orthopnea)','Blood pressure of 148/88','Pitting edema in both legs'],a:[0,1,2,4],sata:true,e:'수포음·급격한 체중 증가·기좌호흡·부종은 모두 심부전 악화(수분 과부하)의 신호. 혈압 148/88은 이 상황에서 가장 급한 단서는 아니다.'},
- {c:'ngn',cs:'hf',q:'The client\u2019s priority problem is:',o:['Activity intolerance related to fatigue','Excess fluid volume with impaired gas exchange','Anxiety related to hospitalization','Risk for skin breakdown'],a:[1],e:'폐에 물이 차서 가스교환이 안 되는 게 핵심. ABC 순서로도 호흡이 먼저.'},
- {c:'ngn',cs:'hf',q:'Which actions should the nurse take now? (SATA — select all that apply)',o:['Sit the client upright with legs dependent','Administer oxygen as prescribed','Administer the prescribed IV furosemide','Encourage the client to drink extra fluids','Monitor strict intake and output and daily weights'],a:[0,1,2,4],sata:true,e:'상체를 세우고 산소·이뇨제로 폐의 물을 뺀다. 수분 섭취를 늘리는 건 정반대 행동.'},
- {c:'ngn',cs:'hf',q:'Two hours after IV furosemide, which finding best shows the treatment is working?',o:['The client\u2019s heart rate is 108','The client reports less shortness of breath and urine output has increased','The client\u2019s weight is unchanged','Crackles are louder than before'],a:[1],e:'이뇨제 효과는 소변량 증가 + 호흡곤란 완화로 판단한다. 체중은 하루 단위로 재는 지표.'},
+ {c:'ngn',cs:'hf',q:'Which findings are relevant cues that require follow-up? (SATA — select all that apply)',o:['Crackles in both lung bases','Weight gain of 3 kg in 3 days','Sleeping on three pillows (orthopnea)','Blood pressure of 148/88','Pitting edema in both legs'],a:[0,1,2,4],sata:true,
+  x:['양쪽 폐 기저부의 수포음(crackles)은 폐에 수분이 찼다는 신호로 추적 관찰이 필요한 단서다.','3일에 3 kg 증가는 수분 저류와 거의 같다(1 kg ≈ 1 L). 심부전 악화의 핵심 단서다.','베개 3개 높이의 기좌호흡은 누우면 폐로 수분이 몰린다는 뜻으로 좌심부전 악화 신호다.','혈압 148/88은 높긴 하지만 이 케이스에서 즉각 추적이 필요한 악화 단서는 아니다. 수분 과부하 단서들이 우선이다.','양쪽 다리의 함요부종은 전신 수분 과부하를 보여주는 단서다.'],
+  k:'심부전 악화 단서 = 수포음 · 급격한 체중 증가 · 기좌호흡 · 부종. 체중 1 kg ≈ 수분 1 L.'},
+ {c:'ngn',cs:'hf',q:'The client\u2019s priority problem is:',o:['Activity intolerance related to fatigue','Excess fluid volume with impaired gas exchange','Anxiety related to hospitalization','Risk for skin breakdown'],a:[1],
+  x:['활동 내성 저하는 실제 문제지만 가스교환 문제보다 아래 단계다. 호흡이 먼저다.','폐에 물이 차서(체액 과다) 가스교환이 안 되는 것이 이 환자의 핵심 문제다. ABC 순서로도 최우선이다.','불안은 입원 환자에게 흔하지만 생리적 문제보다 먼저 다룰 문제는 아니다.','피부 손상 위험은 예방 차원의 문제로, 현재 진행 중인 호흡 문제보다 우선하지 않는다.'],
+  k:'NGN 우선순위도 ABC. 가스교환 장애가 있으면 그것이 핵심 문제.'},
+ {c:'ngn',cs:'hf',q:'Which actions should the nurse take now? (SATA — select all that apply)',o:['Sit the client upright with legs dependent','Administer oxygen as prescribed','Administer the prescribed IV furosemide','Encourage the client to drink extra fluids','Monitor strict intake and output and daily weights'],a:[0,1,2,4],sata:true,
+  x:['상체를 세우고 다리를 늘어뜨리면 폐로 가는 혈류가 줄어 호흡곤란이 완화된다.','산소포화도 91%에 호흡수 26회면 산소 투여가 필요하다.','IV furosemide는 폐와 몸에 찬 수분을 소변으로 빼내는 핵심 치료다.','수분 과부하 환자에게 수분을 더 주는 것은 정반대다. 수분은 제한하고 섭취·배설을 기록한다.','엄격한 I&O와 매일 체중 측정은 이뇨 치료의 효과를 판단하는 기본 모니터링이다.'],
+  k:'급성 심부전 조치 = 앉히기 · 산소 · 이뇨제 · I&O와 체중. 수분 추가는 금지.'},
+ {c:'ngn',cs:'hf',q:'Two hours after IV furosemide, which finding best shows the treatment is working?',o:['The client\u2019s heart rate is 108','The client reports less shortness of breath and urine output has increased','The client\u2019s weight is unchanged','Crackles are louder than before'],a:[1],
+  x:['심박수 108은 여전히 빈맥으로, 치료가 효과를 냈다는 지표가 아니다.','이뇨제의 효과는 소변량 증가로 수분이 빠지고 그 결과 호흡곤란이 완화되는 것으로 판단한다. 두 가지가 함께 나타난 것이 가장 좋은 평가 지표다.','체중이 그대로인 것은 효과가 없다는 쪽에 가깝다. 체중은 매일 같은 조건으로 재는 지표다.','수포음이 더 커진 것은 폐부종이 악화됐다는 신호다.'],
+  k:'이뇨제 효과 평가 = 소변량 증가 + 호흡곤란 완화. 체중은 하루 단위 지표.'},
  // 어원 조립 연습 6
- {c:'roots',q:'A client\u2019s chart documents "thrombocytopenia." The nurse understands this means a deficiency of:',o:['White blood cells','Red blood cells','Platelets','Plasma proteins'],a:[2],e:'thrombo(혈전·혈소판) + cyto(세포) + penia(부족) — 세 조각을 조립하면 혈소판 부족.'},
- {c:'roots',q:'The term "dysphagia" in a client\u2019s assessment refers to difficulty:',o:['Breathing','Swallowing','Speaking','Urinating'],a:[1],e:'dys(곤란) + phagia(삼킴). 호흡곤란은 dyspnea, 배뇨통은 dysuria — 접미사·어근 하나로 갈린다.'},
- {c:'roots',q:'A laboratory report shows "hematuria." The nurse expects the client\u2019s urine to be:',o:['Dark and concentrated from dehydration','Bloody','Cloudy with sediment','Completely absent'],a:[1],e:'hem(피) + uria(소변) = 혈뇨. 소변이 아예 없는 건 anuria.'},
- {c:'roots',q:'A sleeping client\u2019s monitor shows "tachypnea." This finding means the client\u2019s breathing is:',o:['Absent','Slow and shallow','Rapid','Deep and gasping'],a:[2],e:'tachy(빠른) + pnea(호흡). 호흡이 없는 건 apnea.'},
- {c:'roots',q:'A client receiving chemotherapy has "leukopenia." The nurse should prioritize protecting the client from:',o:['Bleeding','Infection','Dehydration','Fractures'],a:[1],e:'leuko(백혈구) + penia(부족) — 백혈구가 적으면 감염 방어가 무너진다. 혈소판 부족(thrombocytopenia)이 출혈.'},
- {c:'roots',q:'After surgery, a client\u2019s record states "postoperative ileus." The word part "post-" tells the nurse this condition is occurring:',o:['Before the surgery','During the surgery','After the surgery','Instead of the surgery'],a:[2],e:'post-는 "후". 반대로 pre-는 "전" — 시간 접두사는 문제의 순서를 가르는 단서다.'}
+ {c:'roots',q:'A client\u2019s chart documents "thrombocytopenia." The nurse understands this means a deficiency of:',o:['White blood cells','Red blood cells','Platelets','Plasma proteins'],a:[2],
+  x:['백혈구 부족은 leukopenia다. Leuko-가 백혈구를 뜻한다.','적혈구 부족은 anemia(빈혈) 계열의 표현이다.','Thrombo(혈전·혈소판) + cyto(세포) + penia(부족)를 조립하면 혈소판 부족이다. 출혈 예방이 간호의 핵심이 된다.','혈장 단백질 부족과는 관련이 없는 용어다.'],
+  k:'어근 조립: thrombo + cyto + penia = 혈소판 부족. 조각 뜻을 알면 처음 보는 용어도 풀린다.'},
+ {c:'roots',q:'The term "dysphagia" in a client\u2019s assessment refers to difficulty:',o:['Breathing','Swallowing','Speaking','Urinating'],a:[1],
+  x:['호흡 곤란은 dyspnea다. -pnea가 호흡을 뜻한다.','Dys(곤란) + phagia(삼킴) = 삼키기 어려움, 즉 연하곤란이다. 흡인 예방 간호와 연결된다.','말하기 어려움은 dysphasia다. 한 글자 차이로 뜻이 갈리는 단골 함정이다.','배뇨 곤란은 dysuria다. -uria가 소변을 뜻한다.'],
+  k:'dysphagia(삼킴) · dyspnea(호흡) · dysphasia(말) · dysuria(배뇨) — 어근 하나로 구분.'},
+ {c:'roots',q:'A laboratory report shows "hematuria." The nurse expects the client\u2019s urine to be:',o:['Dark and concentrated from dehydration','Bloody','Cloudy with sediment','Completely absent'],a:[1],
+  x:['탈수로 진하고 농축된 소변은 색이 짙지만 혈뇨와는 다르다.','Hem(피) + uria(소변) = 혈뇨. 소변에 피가 섞여 붉거나 콜라색으로 보인다.','침전물이 있어 탁한 소변은 감염 등을 시사한다. Hematuria의 정의는 피다.','소변이 전혀 없는 것은 anuria(무뇨)다.'],
+  k:'hem + uria = 혈뇨. 소변이 없는 건 anuria, 적은 건 oliguria.'},
+ {c:'roots',q:'A sleeping client\u2019s monitor shows "tachypnea." This finding means the client\u2019s breathing is:',o:['Absent','Slow and shallow','Rapid','Deep and gasping'],a:[2],
+  x:['호흡이 없는 것은 apnea(무호흡)다. a-는 "없음"이다.','느리고 얕은 호흡은 bradypnea 쪽이다. Brady-는 "느린"이다.','Tachy(빠른) + pnea(호흡) = 빠른 호흡이다. 성인은 분당 20회를 넘으면 tachypnea로 본다.','깊고 헐떡이는 호흡은 Kussmaul 호흡 같은 별도 패턴을 가리킨다.'],
+  k:'tachy = 빠른, brady = 느린, a = 없음. -pnea(호흡)와 조립해 읽는다.'},
+ {c:'roots',q:'A client receiving chemotherapy has "leukopenia." The nurse should prioritize protecting the client from:',o:['Bleeding','Infection','Dehydration','Fractures'],a:[1],
+  x:['출혈 위험은 혈소판 부족(thrombocytopenia)에서 온다. 백혈구와 헷갈리면 오답이다.','Leuko(백혈구) + penia(부족) — 백혈구는 감염 방어의 주역이라, 부족하면 감염 예방(보호격리)이 최우선 간호가 된다.','탈수는 백혈구 감소와 직접 연결되는 위험이 아니다.','골절은 뼈 관련 문제로 백혈구 수치와 무관하다.'],
+  k:'leukopenia = 감염 위험, thrombocytopenia = 출혈 위험. 짝으로 구분한다.'},
+ {c:'roots',q:'After surgery, a client\u2019s record states "postoperative ileus." The word part "post-" tells the nurse this condition is occurring:',o:['Before the surgery','During the surgery','After the surgery','Instead of the surgery'],a:[2],
+  x:['수술 전은 pre-(preoperative)다.','수술 중은 intra-(intraoperative)다.','Post-는 "후(after)"를 뜻하는 접두사다. Postoperative ileus는 수술 후 장운동이 멈춘 상태다.','"대신"이라는 뜻의 접두사는 없다. 시간 관계를 묻는 문제다.'],
+  k:'pre- = 전, post- = 후. 시간 접두사는 문제의 순서를 가르는 단서.'},
+ // ===== 3차 추가 12문항 (Mastery 스타일: 짧은 임상 상황 + 구체적 수치 + 보기별 해설 + 핵심 한 줄) =====
+ {c:'disease',q:'A client with diabetes is found unresponsive. The blood glucose level is 41 mg/dL (2.3 mmol/L), and the client has a patent IV line. Which action does the nurse take first?',o:['Give the client 4 ounces of orange juice to drink.','Administer dextrose 50% intravenously.','Administer glucagon intramuscularly.','Recheck the blood glucose level in 15 minutes.'],a:[1],
+  x:['의식이 없는 환자는 삼킬 수 없어 입으로 주면 흡인(aspiration) 위험이 크다. 오렌지주스는 의식이 있고 삼킬 수 있는 환자에게 적용하는 15-15 규칙용이다.','의식이 없고 IV 라인이 확보돼 있으면 dextrose 50% IV가 혈당을 가장 빠르고 확실하게 올리는 1순위 조치다.','글루카곤은 IV 라인이 없을 때 쓰는 대안이다. 이미 IV가 있으면 IV 포도당이 더 빠르고 확실하다.','혈당 41 mg/dL은 심한 저혈당이다. 재측정만 하며 기다리면 치료가 늦어진다. 15분 뒤 재측정은 치료를 한 뒤에 하는 것이다.'],
+  k:'의식 없는 저혈당 = IV D50 먼저. IV가 없으면 글루카곤 IM.',
+  mn:'TIRED — 저혈당 증상 암기법: Tachycardia(빈맥) · Irritability(과민·짜증) · Restlessness(안절부절) · Excessive hunger(심한 공복감) · Diaphoresis(식은땀). 증상이 있어도 의식이 없으면 입으로 주지 않는다.'},
+ {c:'lab',q:'A client\u2019s potassium level is 6.4 mEq/L, and the ECG shows peaked T waves. Which medication does the nurse administer first?',o:['IV regular insulin with dextrose','IV calcium gluconate','Oral sodium polystyrene sulfonate','IV furosemide'],a:[1],
+  x:['인슐린은 칼륨을 세포 안으로 이동시켜 수치를 실제로 낮추지만, 심장 보호가 먼저다. 칼슘을 준 다음 순서로 투여한다.','칼슘은 칼륨 수치를 낮추진 않지만 심근 세포막을 안정시켜 치명적인 부정맥·심정지를 막는다. ECG 변화(peaked T)가 있으면 최우선이다.','장관에서 칼륨을 배출하지만 효과가 나타나기까지 몇 시간이 걸려 응급 상황의 1순위로는 부적합하다.','소변으로 칼륨 배출을 돕지만 심장을 보호하지 못하고 효과도 느리다. 보조 수단일 뿐 1순위가 아니다.'],
+  k:'고칼륨혈증 + ECG 변화 = 칼슘 글루코네이트로 심장부터 보호하고, 그다음 인슐린 등으로 칼륨을 내린다.'},
+ {c:'disease',q:'Fifteen minutes after a blood transfusion begins, the client reports chills and flank pain, and the temperature is 101.8\u00B0F (38.8\u00B0C). Which action does the nurse take first?',o:['Slow the transfusion rate.','Stop the transfusion.','Administer acetaminophen and continue the transfusion.','Finish the unit, then notify the provider.'],a:[1],
+  x:['속도만 줄이면 문제 혈액이 계속 들어가 반응이 진행된다. 수혈 반응이 의심되면 줄이는 게 아니라 멈추는 것이다.','오한·옆구리 통증·발열은 수혈 반응(용혈 반응 포함)의 신호다. 즉시 수혈을 중단하고, 새 튜빙으로 생리식염수를 연결해 라인을 유지한 뒤 혈액은행과 의료진에게 알린다.','해열제로 열만 가리면 반응이 계속 진행돼 위험하다. 해열제는 중단과 보고 이후에나 고려한다.','반응 중인 혈액을 끝까지 넣는 것은 가장 위험한 선택이다. 남은 혈액은 버리지 말고 혈액은행으로 반송해 검사한다.'],
+  k:'수혈 반응 의심 = 즉시 중단이 1순위. 남은 혈액과 튜빙은 혈액은행으로 반송.'},
+ {c:'fund',q:'A client\u2019s chest tube becomes disconnected from the drainage system. Which action does the nurse take?',o:['Clamp the chest tube immediately.','Submerge the end of the tube in sterile water.','Tape the connection back together.','Notify the provider and do nothing until instructed.'],a:[1],
+  x:['흉관을 함부로 잠그면 공기가 빠져나가지 못해 긴장성 기흉(tension pneumothorax)이 생길 수 있다. 클램프는 원칙적으로 금지다.','튜브 끝을 멸균수에 담그면 임시 물밀봉(water seal)이 되어 흉강으로 공기가 들어가는 것을 막는다. 그 후 새 배액 시스템으로 교체한다.','테이프로 다시 붙이면 멸균이 깨지고 밀봉도 보장되지 않는다.','기다리는 동안 호흡할 때마다 공기가 흉강으로 들어가 기흉이 악화된다. 먼저 물밀봉으로 막고 나서 보고한다.'],
+  k:'흉관이 분리되면 튜브 끝을 멸균수에 담가 임시 물밀봉. 흉관 클램프는 긴장성 기흉 위험이라 금지.'},
+ {c:'disease',q:'A client arrives with facial droop and right arm weakness. The family reports the client was last known well 50 minutes ago. Which action is the priority?',o:['Administer aspirin.','Obtain a CT scan of the head.','Administer IV thrombolytic therapy immediately.','Check the client\u2019s blood glucose level.'],a:[1],
+  x:['아스피린은 허혈성 뇌졸중에서 쓰지만, 출혈성인지 확인하기 전에는 출혈을 악화시킬 수 있어 CT 전에는 투여하지 않는다.','혈전용해제(tPA) 사용 여부를 결정하려면 먼저 CT로 뇌출혈이 없는지 확인해야 한다. 마지막 정상 확인이 50분 전이라 치료 시간 안에 있으므로 CT가 최우선이다.','tPA는 출혈성 뇌졸중에 쓰면 치명적이다. CT로 출혈을 배제한 뒤에야 투여를 결정한다.','저혈당이 뇌졸중처럼 보일 수 있어 혈당 확인도 필요하지만, 치료 방향을 결정하는 검사는 CT다. 혈당은 CT와 병행해 빠르게 확인한다.'],
+  k:'뇌졸중 의심 = 머리 CT 먼저. 출혈을 배제한 뒤에야 tPA와 아스피린을 결정한다.'},
+ {c:'mat',q:'One hour after delivery, a client\u2019s fundus is boggy and bleeding is heavy. Which action does the nurse take first?',o:['Massage the fundus.','Notify the provider.','Insert a urinary catheter.','Administer IV oxytocin.'],a:[0],
+  x:['출산 1시간 후 물렁한(boggy) 자궁은 자궁무력증(uterine atony) — 산후 출혈의 가장 흔한 원인이다. 자궁저를 마사지해 단단하게 수축시키는 것이 가장 먼저 하는 즉각적인 조치다.','보고는 필요하지만 마사지를 시작하면서 병행한다. 보고하러 자리를 비우는 동안 출혈이 계속된다.','방광이 차 있어도 자궁이 밀리고 수축이 방해될 수 있지만, 순서는 자궁 마사지 다음이다. 마사지 후 방광 상태를 확인한다.','옥시토신도 자궁 수축에 쓰이지만, 손으로 하는 마사지가 가장 즉각적인 1차 조치다.'],
+  k:'산후 출혈 + 물렁한 자궁 = 자궁저 마사지가 먼저. 단단해질 때까지 마사지한다.'},
+ {c:'peds',q:'A client taking lithium has a serum lithium level of 2.1 mEq/L and reports vomiting, diarrhea, and a coarse hand tremor. Which action does the nurse take?',o:['Administer the next scheduled lithium dose.','Hold the lithium and notify the provider.','Encourage the client to restrict sodium intake.','Reassure the client that these are expected side effects.'],a:[1],
+  x:['독성 상태에서 계속 투여하면 수치가 더 올라 경련·혼수까지 진행할 수 있다.','리튬 치료 범위는 0.6–1.2 mEq/L로 좁고 1.5를 넘으면 독성이다. 수치 2.1에 구토·설사·거친 떨림까지 있으면 독성이 확실하므로 약을 보류하고 즉시 보고한다.','나트륨이 줄면 신장이 리튬을 더 재흡수해 수치가 오히려 올라간다. 정반대의 조치다.','미세한 떨림은 흔한 부작용일 수 있지만, 거친 떨림 + 위장 증상 + 수치 2.1은 독성이다. 안심시키는 건 위험하다.'],
+  k:'리튬 1.5 이상 + 구토·설사·거친 떨림 = 독성. 약을 보류하고 바로 보고한다.'},
+ {c:'fund',q:'A nurse initiates an IV for a client who requires a rapid transfusion of blood products. Which catheter size does the nurse select?',o:['24-gauge','22-gauge','18-gauge','26-gauge'],a:[2],
+  x:['너무 가늘어 혈액이 빨리 흐르지 못하고 용혈 위험도 있다. 소아·노인·가는 혈관에 쓰는 크기다.','일반 수액에는 쓸 수 있지만 급속 수혈에는 유속이 부족하다.','게이지 숫자가 작을수록 바늘이 굵어 유속이 빠르다. 수혈과 급속 수액에는 18G 같은 대구경 카테터가 필요하다.','가장 가는 카테터로 급속 주입에는 전혀 맞지 않다.'],
+  k:'게이지 숫자 ↓ = 바늘 굵기 ↑. 수혈·급속 수액은 18G.'},
+ {c:'pharm',q:'A client taking warfarin has an INR of 5.4. The client has no signs of bleeding. Which action does the nurse take?',o:['Administer the scheduled warfarin dose.','Hold the warfarin and notify the provider.','Administer IV vitamin K immediately.','Prepare to administer protamine sulfate.'],a:[1],
+  x:['INR 5.4는 치료 범위(2.0–3.0)를 크게 넘어 출혈 위험이 높다. 예정 용량을 그대로 주면 안 된다.','출혈 징후가 없을 때는 우선 와파린을 보류하고 의료진에게 보고해 지시(경과 관찰, 비타민 K 여부)를 받는 것이 표준 대응이다.','비타민 K는 출혈이 있거나 수치가 훨씬 높을 때 고려한다. 출혈이 없는 5.4에서 IV로 즉시 투여하는 건 과한 대응이다.','Protamine sulfate는 헤파린의 해독제다. 와파린의 해독제는 비타민 K — 약물 짝을 바꿔 낸 전형적인 함정이다.'],
+  k:'INR이 높아도 출혈이 없으면 보류 + 보고가 먼저. Protamine은 헤파린용, 와파린은 비타민 K.'},
+ {c:'disease',q:'A client with type 1 diabetes has a blood glucose of 512 mg/dL, Kussmaul respirations, and fruity-smelling breath. Which action does the nurse take first?',o:['Start an IV regular insulin infusion.','Begin IV normal saline fluids.','Administer IV sodium bicarbonate.','Encourage the client to drink water.'],a:[1],
+  x:['인슐린은 필요하지만 순서가 두 번째다. 수액 없이 인슐린부터 주면 혈당과 함께 수분이 세포로 이동해 혈관 내 용적이 더 줄어 순환이 악화될 수 있다.','DKA는 심한 탈수 상태다. 생리식염수로 순환과 관류를 먼저 회복시키는 것이 ABC 순서에도 맞는 1순위다. 그 후 인슐린 주입을 시작하고 칼륨 수치를 확인한다.','중탄산염은 pH가 매우 낮은 심한 산증에서만 제한적으로 쓴다. 일반적인 DKA의 1차 치료가 아니다.','경구 수분만으로는 심한 탈수와 전해질 이상을 교정할 수 없다. 정맥 수액이 필요하다.'],
+  k:'DKA 치료 순서는 수액 먼저, 인슐린은 그다음. Kussmaul 호흡 + 과일 냄새 + 고혈당이 DKA 3종 세트.'},
+ {c:'fund',q:'A client newly diagnosed with hypertension tells the nurse, \u201CI read online that I can stop my medication if I drink herbal tea.\u201D Which response by the nurse is most appropriate?',o:['\u201CThat is correct; natural remedies are safer than medications.\u201D','\u201CLet us review information from reliable sources together, such as government or hospital websites.\u201D','\u201CYou should not use the internet at all for health information.\u201D','\u201CStop drinking the tea and just take your medication as prescribed.\u201D'],a:[1],
+  x:['근거 없는 대체요법에 동조하면 환자가 약을 끊어 혈압이 조절되지 않는 위험한 결과로 이어진다.','잘못된 정보를 무조건 부정하기보다, 정부·병원·학회 같은 신뢰할 수 있는 출처를 함께 확인하고, 그 정보가 의료 조언을 대체하지 않는다는 점을 짚는 것이 건강정보 교육의 핵심이다.','인터넷 사용 자체를 막으면 환자는 정보를 숨기고 혼자 판단하게 된다. 금지가 아니라 출처를 평가하는 방법을 가르치는 게 답이다.','이유 없는 일방적 지시는 순응도를 높이지 못한다. 환자의 생각을 듣고 근거를 설명해야 행동이 바뀐다.'],
+  k:'건강정보는 출처부터 평가 — 정부·병원·학회 사이트, 그리고 "의료 조언을 대체하지 않는다"는 고지가 있는 곳이 기준.'},
+ {c:'peds',q:'A client scheduled for surgery tomorrow says, \u201CI am scared I might not wake up from anesthesia.\u201D Which response by the nurse is therapeutic?',o:['\u201CDo not worry; this surgery is very routine.\u201D','\u201CTell me more about what is worrying you.\u201D','\u201CI will ask the provider to cancel the surgery.\u201D','\u201CYour family will be here, so you will be fine.\u201D'],a:[1],
+  x:['근거 없는 안심(false reassurance)은 환자의 감정을 막고 신뢰를 떨어뜨리는 비치료적 반응이다.','감정을 인정하고 개방형 질문으로 더 말하게 하는 것이 치료적 의사소통이다. 무엇이 두려운지 알아야 그에 맞는 정보와 지지를 줄 수 있다.','불안에 대한 과잉 반응으로, 오히려 환자의 두려움을 키우고 필요한 치료를 방해한다.','가족이 온다는 사실이 마취에 대한 두려움을 해결해 주지 않는다. 주제를 바꾸는 회피성 안심이다.'],
+  k:'치료적 의사소통 = 감정을 열고 탐색하는 개방형 질문. 거짓 안심과 주제 전환은 금지.'},
+ // ===== 4차 추가 1문항 (수술 전 평가 — 금기 소견 찾기 유형) =====
+ {c:'fund',q:'During a preoperative assessment for an elective hip replacement, which finding requires the nurse to notify the provider before surgery?',o:['Blood pressure of 148/86 mmHg','Temperature of 100.9°F (38.3°C) with a productive cough','Hemoglobin A1C level of 6.4%','History of an appendectomy 10 years ago'],a:[1],
+  x:['혈압 148/86은 약간 높은 수준이지만 그 자체로 선택 수술을 미루는 금기 수준은 아니다. 수술 당일 혈압은 계속 모니터링한다.','발열에 가래 기침까지 동반되면 활동성 호흡기 감염의 신호다. 감염 상태에서의 마취와 수술은 수술 후 폐렴·상처 감염 위험을 크게 높이므로, 선택 수술은 연기하는 것이 원칙이며 반드시 먼저 보고해야 한다.','A1C 6.4%는 당 조절이 양호한 범위(목표 7% 미만)다. 수술을 미룰 이유가 되지 않는다.','10년 전 충수절제술은 오래된 수술력으로 현재 수술의 금기와 관련이 없다. 마취 기록 확인 차원의 정보일 뿐이다.'],
+  k:'선택 수술 전 발열 · 감염 소견 = 보고하고 연기. 감염 상태에서 수술하면 합병증 위험이 커진다.'}
 ];
 var CASES = {
  hf:'A 72-year-old client with a history of heart failure comes to the clinic reporting 3 days of worsening shortness of breath. The client sleeps on three pillows, has 2+ pitting edema in both legs, and gained 3 kg in 3 days. Vital signs: BP 148/88, HR 104, RR 26, SpO2 91% on room air. Crackles are heard in both lung bases. The BNP level is elevated.'
@@ -665,15 +895,256 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function shuffleArr(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 var LETTERS=['A','B','C','D','E'];
 
+/* Mastery-style feedback: per-option explanations + Key Takeaway + mnemonic */
+function explHtml(q){
+  var h='';
+  if(q.x&&q.x.length){
+    h+='<div class="expl-list">';
+    for(var i=0;i<q.o.length;i++){
+      var isA=q.a.indexOf(i)>=0;
+      h+='<div class="expl-item '+(isA?'is-ans':'is-no')+'"><div class="expl-head"><span class="expl-badge">'+(isA?'✓ 정답':'✕ 오답')+'</span><span class="expl-opt">'+LETTERS[i]+'. '+esc(q.o[i])+'</span></div>'+(q.x[i]?'<p class="expl-why">'+esc(q.x[i])+'</p>':'')+'</div>';
+    }
+    h+='</div>';
+  } else if(q.e){
+    h+='<div>'+esc(q.e)+'</div>';
+  }
+  if(q.k)h+='<div class="takeaway"><span class="tk-lbl">💡 핵심 한 줄 · Key Takeaway</span><p>'+esc(q.k)+'</p></div>';
+  if(q.mn)h+='<div class="mnemonic"><span class="tk-lbl">🧠 기억법 · Mnemonic</span><p>'+esc(q.mn)+'</p></div>';
+  return h;
+}
+
+/* ================= personal stats (기록) =================
+   저장 어댑터: 위젯 상태 브리지가 있으면 그것을 쓰고, 없으면 localStorage로 폴백.
+   둘 다 없으면 메모리만 사용한다. GitHub Pages 같은 정적 환경에서도 동작한다. */
+var STATS_KEY='nclex-laura-stats-v1';
+var statsMemory=null;
+var StatsAdapter={
+  bridge:function(){
+    try{
+      if(window.__museWidgetState&&typeof window.__museWidgetState.get==='function'&&typeof window.__museWidgetState.set==='function')return window.__museWidgetState;
+    }catch(e){}
+    return null;
+  },
+  load:function(){
+    var b=this.bridge();
+    if(b){try{var v=b.get(STATS_KEY); if(v)return (typeof v==='string')?JSON.parse(v):v;}catch(e){}}
+    try{if(window.localStorage){var s=window.localStorage.getItem(STATS_KEY); if(s)return JSON.parse(s);}}catch(e){}
+    return statsMemory;
+  },
+  save:function(data){
+    statsMemory=data;
+    var b=this.bridge();
+    if(b){try{b.set(STATS_KEY,JSON.stringify(data)); return;}catch(e){}}
+    try{if(window.localStorage)window.localStorage.setItem(STATS_KEY,JSON.stringify(data));}catch(e){}
+  },
+  clear:function(){
+    statsMemory=null;
+    var b=this.bridge();
+    if(b){try{b.set(STATS_KEY,null);}catch(e){}}
+    try{if(window.localStorage)window.localStorage.removeItem(STATS_KEY);}catch(e){}
+  }
+};
+function emptyStats(){return {days:{},pq:{},wq:{}};}
+var stats=StatsAdapter.load()||emptyStats();
+if(!stats.days)stats.days={};
+if(!stats.pq)stats.pq={};
+if(!stats.wq)stats.wq={};
+function saveStats(){StatsAdapter.save(stats);}
+function dateKey(d){
+  d=d||new Date();
+  var m=d.getMonth()+1, dd=d.getDate();
+  return d.getFullYear()+'-'+(m<10?'0'+m:m)+'-'+(dd<10?'0'+dd:dd);
+}
+function dayRec(key){
+  if(!stats.days[key])stats.days[key]={pa:0,pc:0,wa:0,wc:0,cards:0};
+  return stats.days[key];
+}
+function recordPracticeAttempt(qi, ok){
+  var key=dateKey(), d=dayRec(key);
+  d.pa++; if(ok)d.pc++;
+  var r=stats.pq[qi]||{a:0,c:0,w:0,last:false,lastDate:''};
+  r.a++; if(ok)r.c++; else r.w++;
+  r.last=ok; r.lastDate=key;
+  stats.pq[qi]=r;
+  saveStats();
+}
+function recordWordAttempt(term, ok){
+  var key=dateKey(), d=dayRec(key);
+  d.wa++; if(ok)d.wc++;
+  var r=stats.wq[term]||{a:0,c:0,w:0,last:false,lastDate:''};
+  r.a++; if(ok)r.c++; else r.w++;
+  r.last=ok; r.lastDate=key;
+  stats.wq[term]=r;
+  saveStats();
+}
+function recordCardActivity(){
+  var d=dayRec(dateKey());
+  d.cards++;
+  saveStats();
+}
+function studiedOn(key){
+  var d=stats.days[key];
+  return !!(d&&(d.pa+d.wa+d.cards)>0);
+}
+function calcStreak(){
+  var cur=new Date();
+  if(!studiedOn(dateKey(cur)))cur.setDate(cur.getDate()-1);
+  var n=0;
+  while(studiedOn(dateKey(cur))){n++; cur.setDate(cur.getDate()-1);}
+  return n;
+}
+function seedFromStats(){
+  for(var k in stats.pq){
+    var qi=parseInt(k,10);
+    if(QUESTIONS[qi])pqResults[qi]=!!stats.pq[k].last;
+  }
+}
+/* --- 기록 탭: 자주 틀리는 문제 다시 풀기 상태 --- */
+var fwQi=null, fwSel=[], fwChecked=false, fwOk=false, resetArm=false;
+function fmtPct(c,t){return t?Math.round(c/t*100):0;}
+function wrongList(){
+  var out=[];
+  for(var k in stats.pq){
+    if(stats.pq[k].w>=2)out.push({qi:parseInt(k,10),w:stats.pq[k].w,a:stats.pq[k].a});
+  }
+  out.sort(function(a,b){return b.w-a.w||a.qi-b.qi;});
+  return out;
+}
+function renderStats(){
+  var body=$('statsBody'); if(!body)return;
+  var totA=0,totC=0,k;
+  for(k in stats.pq){totA+=stats.pq[k].a; totC+=stats.pq[k].c;}
+  var wqA=0,wqC=0;
+  for(k in stats.wq){wqA+=stats.wq[k].a; wqC+=stats.wq[k].c;}
+  var allA=totA+wqA, allC=totC+wqC;
+  var today=stats.days[dateKey()]||{pa:0,pc:0,wa:0,wc:0,cards:0};
+  var todayA=today.pa+today.wa;
+  var GOAL=10, goalPct=Math.min(100,Math.round(todayA/GOAL*100));
+  var streak=calcStreak();
+  var html='<div class="stat-grid">'
+    +'<div class="stat-card"><div class="stat-num">🔥 '+streak+'일</div><div class="stat-lbl">연속 학습일</div></div>'
+    +'<div class="stat-card"><div class="stat-num">'+allA+'회</div><div class="stat-lbl">누적 시도 · 문제 '+totA+' + 퀴즈 '+wqA+'</div></div>'
+    +'<div class="stat-card"><div class="stat-num">'+(allA?fmtPct(allC,allA)+'%':'—')+'</div><div class="stat-lbl">전체 정답률 · '+allC+' / '+allA+'</div></div>'
+    +'<div class="stat-card"><div class="stat-num">'+todayA+' / '+GOAL+'</div><div class="stat-lbl">오늘 목표 (문제+퀴즈)</div><div class="progress-bar goal-bar"><i style="width:'+goalPct+'%"></i></div>'
+    +(todayA>=GOAL?'<div class="goal-done">🎉 오늘 목표 달성!</div>':'')+'</div>'
+    +'</div>';
+  /* 카테고리별 정답률 — 문제 풀이, 최신 결과 기준 */
+  html+='<h3 class="review-sec">카테고리별 정답률 · 문제 풀이</h3>';
+  for(var ci=0;ci<QCATS.length;ci++){
+    var cat=QCATS[ci], idxs=[];
+    for(var qi2=0;qi2<QUESTIONS.length;qi2++)if(QUESTIONS[qi2].c===cat.id)idxs.push(qi2);
+    if(!idxs.length)continue;
+    var att=0, cor=0;
+    for(var j=0;j<idxs.length;j++){
+      var r=stats.pq[idxs[j]];
+      if(r){att++; if(r.last)cor++;}
+    }
+    var pct=fmtPct(cor,att);
+    var weak=att>=3&&pct<60;
+    html+='<div class="cat-row"><div class="cat-head"><span class="cat-name">'+esc(cat.name)+'</span><span class="cat-meta">'
+      +(att?('푼 문제 '+att+' / '+idxs.length+' · 정답률 '+pct+'%'+(weak?' · <span class="weak-tag">집중 복습 추천</span>':'')):'아직 안 풀었어요')
+      +'</span></div><div class="cat-bar"><i class="'+(weak?'weak':'')+'" style="width:'+(att?pct:0)+'%"></i></div></div>';
+  }
+  if(wqA){
+    html+='<div class="cat-row"><div class="cat-head"><span class="cat-name">단어 퀴즈 전체</span><span class="cat-meta">시도 '+wqA+'회 · 정답률 '+fmtPct(wqC,wqA)+'%</span></div><div class="cat-bar"><i style="width:'+fmtPct(wqC,wqA)+'%"></i></div></div>';
+  }
+  /* 자주 틀리는 문제 */
+  html+='<h3 class="review-sec">자주 틀리는 문제 · 2번 이상</h3>';
+  var wrongs=wrongList();
+  if(fwQi!==null&&QUESTIONS[fwQi])html+=fwSolverHtml();
+  if(!wrongs.length){
+    html+='<div class="review-empty">아직 2번 이상 틀린 문제가 없어요. 문제를 풀면 틀린 횟수가 여기에 쌓입니다.</div>';
+  } else {
+    for(var wi=0;wi<wrongs.length;wi++){
+      var w=wrongs[wi], wq=QUESTIONS[w.qi];
+      var snip=wq.q.length>64?esc(wq.q.slice(0,64))+'…':esc(wq.q);
+      html+='<button class="wrong-item" onclick="openWrong('+w.qi+')"><span class="wq-num">Q'+(w.qi+1)+'</span><span class="wq-txt">'+snip+'<br><span style="color:var(--muted);font-size:12.5px">'+esc(catName(wq.c))+' · 시도 '+w.a+'회</span></span><span class="wq-cnt">'+w.w+'번 틀림</span></button>';
+    }
+  }
+  body.innerHTML=html;
+  var rb=$('statsResetBtn');
+  if(rb){
+    rb.classList.toggle('armed',resetArm);
+    rb.textContent=resetArm?'정말 초기화할까요? 한 번 더 누르면 모두 지워집니다':'기록 초기화';
+  }
+}
+function fwSolverHtml(){
+  var q=QUESTIONS[fwQi], isSata=!!q.sata;
+  var html='<div class="qcard" id="fwSolver" style="margin-bottom:14px">';
+  if(q.cs&&CASES[q.cs])html+='<div class="case-box"><div class="case-title">NGN 케이스 스터디 · 심부전 환자</div><p>'+esc(CASES[q.cs])+'</p></div>';
+  html+='<div class="q-cat">다시 풀기 · Q'+(fwQi+1)+' · '+esc(catName(q.c))+(isSata?' · SATA':'')+'</div>'
+    +'<p class="q-text">'+esc(q.q.replace(/\s*\(SATA[^)]*\)\s*/gi,' ').trim())+(isSata?'<span class="sata">SATA · 모두 고르기</span>':'')+'</p>'
+    +'<p class="q-sub">'+(isSata?'해당하는 보기를 모두 선택하세요 (Select All That Apply).':'보기 하나를 선택하세요.')+'</p><div class="opts">';
+  for(var i=0;i<q.o.length;i++){
+    var cls='opt';
+    if(fwSel.indexOf(i)>=0)cls+=' sel';
+    if(fwChecked){
+      if(q.a.indexOf(i)>=0)cls+=' correct';
+      else if(fwSel.indexOf(i)>=0)cls+=' wrong';
+    }
+    html+='<button class="'+cls+'" '+(fwChecked?'disabled':'')+' onclick="toggleFwOpt('+i+')"><span class="letter">'+LETTERS[i]+'</span><span>'+esc(q.o[i])+'</span></button>';
+  }
+  html+='</div>';
+  if(fwChecked){
+    var ans=q.a.map(function(x){return LETTERS[x];}).join(', ');
+    html+='<div class="feedback show '+(fwOk?'ok':'no')+'"><div class="verdict">'+(fwOk?'🎉 정답입니다!':'❌ 오답입니다 — 정답은 '+ans)+'</div>'+explHtml(q)+'</div>';
+  }
+  html+='<div class="action-row">';
+  if(!fwChecked)html+='<button class="btn primary" onclick="checkFw()" '+(fwSel.length?'':'disabled')+'>정답 확인</button>';
+  else html+='<button class="btn primary" onclick="closeWrong()">목록으로</button>';
+  if(fwChecked&&!fwOk)html+='<button class="btn ghost" onclick="retryFw()">↺ 다시 풀기</button>';
+  html+='<button class="btn ghost" onclick="closeWrong()">닫기</button>';
+  html+='</div></div>';
+  return html;
+}
+function openWrong(qi){
+  fwQi=qi; fwSel=[]; fwChecked=false; fwOk=false;
+  renderStats();
+  var el=$('fwSolver');
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeWrong(){fwQi=null; fwSel=[]; fwChecked=false; fwOk=false; renderStats();}
+function retryFw(){fwSel=[]; fwChecked=false; fwOk=false; renderStats();}
+function toggleFwOpt(i){
+  if(fwChecked||fwQi===null)return;
+  var q=QUESTIONS[fwQi];
+  if(q.sata){var p=fwSel.indexOf(i); if(p>=0)fwSel.splice(p,1); else fwSel.push(i);}
+  else fwSel=[i];
+  renderStats();
+}
+function checkFw(){
+  if(fwQi===null)return;
+  var q=QUESTIONS[fwQi];
+  var sel=fwSel.slice().sort(function(a,b){return a-b;});
+  var ans=q.a.slice().sort(function(a,b){return a-b;});
+  fwOk=sel.length===ans.length&&sel.every(function(v,idx){return v===ans[idx];});
+  fwChecked=true;
+  pqResults[fwQi]=fwOk;
+  if(fwOk)delete reviewQs[fwQi]; else reviewQs[fwQi]=true;
+  recordPracticeAttempt(fwQi, fwOk);
+  updateReviewBadge();
+  renderStats(); renderPqNav();
+}
+function resetStats(){
+  if(!resetArm){resetArm=true; renderStats(); return;}
+  resetArm=false;
+  stats=emptyStats();
+  StatsAdapter.clear();
+  fwQi=null; fwSel=[]; fwChecked=false; fwOk=false;
+  pqResults={};
+  renderStats(); renderPqNav(); renderPractice();
+}
+
 /* ================= views ================= */
 function showView(v){
-  var views=['cards','summary','quiz','practice','plan','review'];
+  var views=['cards','summary','quiz','practice','plan','review','stats'];
   for(var i=0;i<views.length;i++){
     $('view-'+views[i]).classList.toggle('active',views[i]===v);
     $('tab-'+views[i]).classList.toggle('active',views[i]===v);
   }
   document.body.setAttribute('data-view',v);
   if(v==='review')renderReview();
+  if(v==='stats')renderStats();
   if(v==='summary')updateSumSpy();
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -714,6 +1185,7 @@ function moveCard(d){
   if(!cardList.length)return;
   cardIdx=(cardIdx+d+cardList.length)%cardList.length;
   renderCard(d);
+  recordCardActivity();
 }
 function toggleKnow(){var t=cardList[cardIdx];known[t.t]=!known[t.t];if(known[t.t])delete reviewTerms[t.t];renderCard(null);updateReviewBadge();}
 function toggleDontKnow(){var t=cardList[cardIdx];if(reviewTerms[t.t]){delete reviewTerms[t.t];}else{reviewTerms[t.t]=true;known[t.t]=false;}renderCard(null);updateReviewBadge();}
@@ -721,6 +1193,7 @@ function shuffleCards(){shuffleArr(cardList);cardIdx=0;renderCard(null);}
 function resetCards(){cardList=filteredTerms();cardIdx=0;renderCard(null);}
 $('flashcard').addEventListener('click',function(){
   flipped=!flipped; $('flashcard').classList.toggle('flipped',flipped);
+  recordCardActivity();
 });
 $('flashcard').addEventListener('keydown',function(e){
   if(e.key==='Enter'||e.key===' '){e.preventDefault();flipped=!flipped;$('flashcard').classList.toggle('flipped',flipped);}
@@ -811,6 +1284,7 @@ function answerWordQuiz(btn){
     if(btns[i].getAttribute('data-v')===wqCurrent.s)btns[i].classList.add('correct');
   }
   if(correct){wqScore++;wqStreak++;delete reviewTerms[wqCurrent.t];}else{wqStreak=0;btn.classList.add('wrong');reviewTerms[wqCurrent.t]=true;}
+  recordWordAttempt(wqCurrent.t, correct);
   updateReviewBadge();
   $('quizScore').textContent='점수 '+wqScore+' / '+wqTotal;
   $('quizStreak').textContent='연속 정답 '+wqStreak;
@@ -862,7 +1336,7 @@ function renderPractice(){
     var ok=pqResults[qi];
     fb.className='feedback show '+(ok?'ok':'no');
     var ans=q.a.map(function(x){return LETTERS[x];}).join(', ');
-    fb.innerHTML='<div class="verdict">'+(ok?'🎉 정답입니다!':'❌ 오답입니다 — 정답은 '+ans)+(isSata?' (전부 맞아야 정답)':'')+'</div><div>'+esc(q.e)+'</div>';
+    fb.innerHTML='<div class="verdict">'+(ok?'🎉 정답입니다!':'❌ 오답입니다 — 정답은 '+ans)+(isSata?' (전부 맞아야 정답)':'')+'</div>'+explHtml(q);
   } else { fb.className='feedback'; fb.innerHTML=''; }
   $('pqCheck').style.display=checked?'none':'';
   $('pqCheck').disabled=sel.length===0;
@@ -887,6 +1361,7 @@ function checkPractice(){
   var ok=sel.length===ans.length&&sel.every(function(v,idx){return v===ans[idx];});
   pqChecked[qi]=true; pqResults[qi]=ok;
   if(ok)delete reviewQs[qi]; else reviewQs[qi]=true;
+  recordPracticeAttempt(qi, ok);
   updateReviewBadge();
   renderPractice(); renderPqNav();
 }
@@ -912,7 +1387,7 @@ function renderPqNav(){
 /* ================= study plan ================= */
 var PLAN = [
  {w:1,range:'검사 수치 + 약물 접미사 + 어원',terms:'54개',qs:'11개',goal:'정상 수치 익히기 + 어원으로 처음 보는 용어 조립하기',go:['cards','roots','어원 카드 보기 →']},
- {w:2,range:'약물 전체 + 약물 계산',terms:'8개',qs:'16개',goal:'접미사로 약 분류, 계산 5유형',go:['practice','calc','계산 문제 풀기 →']},
+ {w:2,range:'약물 전체 + 약물 계산',terms:'8개',qs:'17개',goal:'접미사로 약 분류, 계산 5유형',go:['practice','calc','계산 문제 풀기 →']},
  {w:3,range:'질환별 핵심 ① (심장·폐)',terms:'8개',qs:'4개',goal:'심부전·심근경색·COPD·폐렴·천식',go:['cards','disease','질환 카드 보기 →']},
  {w:4,range:'질환별 핵심 ② (당뇨·뇌·간·쇼크)',terms:'8개',qs:'8개',goal:'DKA·뇌졸중 + NGN 케이스 4문항',go:['practice','ngn','NGN 케이스 풀기 →']},
  {w:5,range:'안전·감염 + 기본 간호',terms:'16개',qs:'6개',goal:'격리·흉관·수혈·욕창',go:['cards','safety','안전 카드 보기 →']},
@@ -920,7 +1395,7 @@ var PLAN = [
  {w:7,range:'모성',terms:'5개',qs:'9개',goal:'태아심박·분만·산후',go:['practice','mat','모성 문제 풀기 →']},
  {w:8,range:'소아·정신',terms:'8개',qs:'10개',goal:'발달 단계·치료적 대화·리튬',go:['practice','peds','소아·정신 문제 풀기 →']},
  {w:9,range:'전 범위 복습 ①',terms:'전체',qs:'틀린 문제',goal:'약한 카테고리 집중',go:['quiz','all','단어 퀴즈 풀기 →']},
- {w:10,range:'전 범위 복습 ②',terms:'전체',qs:'71개 전부',goal:'문제 전량 다시 풀기',go:['practice','all','전체 문제 풀기 →']},
+ {w:10,range:'전 범위 복습 ②',terms:'전체',qs:'84개 전부',goal:'문제 전량 다시 풀기',go:['practice','all','전체 문제 풀기 →']},
  {w:11,range:'모의 주간',terms:'—',qs:'시간 재고 풀기',goal:'실전 감각 (85문항 페이스)',go:['practice','all','모의 풀기 →']},
  {w:12,range:'최종 정리',terms:'요약 프린트',qs:'오답만',goal:'요약본 암기 + 시험 예약',go:['summary',null,'단어장 보러 가기 →']}
 ];
@@ -1004,6 +1479,7 @@ function answerReviewTerm(btn){
   }
   if(!correct)btn.classList.add('wrong');
   if(correct)delete reviewTerms[rvTerm.t];
+  recordWordAttempt(rvTerm.t, correct);
   var fb=$('rvFeedback');
   fb.className='feedback show '+(correct?'ok':'no');
   fb.innerHTML='<div class="verdict">'+(correct?'🎉 정답! 복습 목록에서 빠졌어요':'❌ 아직 어려워요 — 목록에 남아서 다시 나옵니다')+'</div><div><b>'+esc(rvTerm.t)+'</b> — '+esc(rvTerm.m)+'<br>외우는 법: '+esc(rvTerm.tip)+'<br>시험 포인트: '+esc(rvTerm.ex)+'</div>';
@@ -1040,7 +1516,7 @@ function renderReviewQ(){
   html+='</div>';
   if(rqChecked){
     var ans=q.a.map(function(x){return LETTERS[x];}).join(', ');
-    html+='<div class="feedback show '+(rqOk?'ok':'no')+'"><div class="verdict">'+(rqOk?'🎉 정답! 복습 목록에서 빠졌어요':'❌ 오답입니다 — 정답은 '+ans+' · 목록에 남아서 다시 나옵니다')+'</div><div>'+esc(q.e)+'</div></div>';
+    html+='<div class="feedback show '+(rqOk?'ok':'no')+'"><div class="verdict">'+(rqOk?'🎉 정답! 복습 목록에서 빠졌어요':'❌ 오답입니다 — 정답은 '+ans+' · 목록에 남아서 다시 나옵니다')+'</div>'+explHtml(q)+'</div>';
   }
   html+='<div class="action-row">';
   if(!rqChecked)html+='<button class="btn primary" onclick="checkReviewQ()" '+(rqSel.length?'':'disabled')+'>정답 확인</button>';
@@ -1063,6 +1539,7 @@ function checkReviewQ(){
   rqOk=sel.length===ans.length&&sel.every(function(v,idx){return v===ans[idx];});
   rqChecked=true;
   if(rqOk)delete reviewQs[qi];
+  recordPracticeAttempt(qi, rqOk);
   updateReviewBadge();
   renderReviewQ();
 }
@@ -1121,7 +1598,7 @@ cardList=filteredTerms(); renderCard(null);
 buildSummary();
 buildSumPills();
 nextWordQuiz();
-pqList=pqFiltered(); renderPractice(); renderPqNav();
+pqList=pqFiltered(); seedFromStats(); renderPractice(); renderPqNav();
 renderPlan();
 updateReviewBadge();
 </script>
