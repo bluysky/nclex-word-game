@@ -374,8 +374,7 @@ footer.note{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px sol
         <button class="btn primary" id="pqNext" onclick="movePractice(1)" style="display:none">다음 문제 →</button>
       </div>
     </div>
-    <div class="qnav no-print" id="pqNav"></div>
-    <p class="swipe-note">번호를 눌러 원하는 문제로 바로 이동할 수 있어요. SATA 문제는 해당하는 보기를 <b>모두</b> 고른 뒤 정답 확인을 누르세요.</p>
+    <p class="swipe-note">보기를 고른 뒤 <b>정답 확인</b>을 누르면 해설이 나오고, <b>다음 문제</b> 버튼으로 한 문제씩 넘어갑니다. SATA 문제는 해당하는 보기를 <b>모두</b> 고른 뒤 정답 확인을 누르세요.</p>
   </section>
 
   <!-- ===== REVIEW (spaced repetition) ===== -->
@@ -1156,7 +1155,7 @@ function checkFw(){
   if(fwOk)delete reviewQs[fwQi]; else reviewQs[fwQi]=true;
   recordPracticeAttempt(fwQi, fwOk);
   updateReviewBadge();
-  renderStats(); renderPqNav();
+  renderStats();
 }
 function resetStats(){
   if(!resetArm){resetArm=true; renderStats(); return;}
@@ -1165,7 +1164,7 @@ function resetStats(){
   StatsAdapter.clear();
   fwQi=null; fwSel=[]; fwChecked=false; fwOk=false;
   pqResults={};
-  renderStats(); renderPqNav(); renderPractice();
+  renderStats(); renderPractice();
 }
 
 /* ================= views ================= */
@@ -1332,7 +1331,7 @@ function answerWordQuiz(btn){
 /* ================= practice questions ================= */
 var pqFilter='all', pqList=[], pqIdx=0, pqSel={}, pqChecked={}, pqResults={};
 function pqFiltered(){return pqFilter==='all'?QUESTIONS.map(function(q,i){return i;}):QUESTIONS.map(function(q,i){return i;}).filter(function(i){return QUESTIONS[i].c===pqFilter;});}
-function setPqFilter(f){pqFilter=f;pqList=pqFiltered();pqIdx=0;buildPills('pqPills',f,'setPqFilter',QCATS);renderPractice();renderPqNav();}
+function setPqFilter(f){pqFilter=f;pqList=pqFiltered();pqIdx=0;buildPills('pqPills',f,'setPqFilter',QCATS);renderPractice();}
 function currentQ(){return QUESTIONS[pqList[pqIdx]];}
 function currentQNum(){return pqList[pqIdx];}
 function renderPractice(){
@@ -1396,27 +1395,14 @@ function checkPractice(){
   if(ok)delete reviewQs[qi]; else reviewQs[qi]=true;
   recordPracticeAttempt(qi, ok);
   updateReviewBadge();
-  renderPractice(); renderPqNav();
+  renderPractice();
 }
 function movePractice(d){
   var n=pqIdx+d;
   if(n<0||n>=pqList.length)return;
-  pqIdx=n; renderPractice(); renderPqNav();
+  pqIdx=n; renderPractice();
   window.scrollTo({top:0,behavior:'smooth'});
 }
-function goPractice(pos){pqIdx=pos;renderPractice();renderPqNav();window.scrollTo({top:0,behavior:'smooth'});}
-function renderPqNav(){
-  var html='';
-  for(var i=0;i<pqList.length;i++){
-    var qi=pqList[i]; var cls='';
-    if(i===pqIdx)cls='cur';
-    else if(pqResults[qi]===true)cls='done-ok';
-    else if(pqResults[qi]===false)cls='done-no';
-    html+='<button class="'+cls+'" onclick="goPractice('+i+')" aria-label="문제 '+(qi+1)+'">'+(qi+1)+'</button>';
-  }
-  $('pqNav').innerHTML=html;
-}
-
 /* ================= study plan ================= */
 var PLAN = [
  {w:1,range:'검사 수치 + 약물 접미사 + 어원',terms:'54개',qs:'11개',goal:'정상 수치 익히기 + 어원으로 처음 보는 용어 조립하기',go:['cards','roots','어원 카드 보기 →']},
@@ -1631,7 +1617,7 @@ cardList=filteredTerms(); renderCard(null);
 buildSummary();
 buildSumPills();
 nextWordQuiz();
-pqList=pqFiltered(); seedFromStats(); renderPractice(); renderPqNav();
+pqList=pqFiltered(); seedFromStats(); renderPractice();
 renderPlan();
 updateReviewBadge();
 </script>
